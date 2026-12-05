@@ -9,6 +9,12 @@ import { existsSync } from 'node:fs';
 // and truck directory of the previous site are gone, and only the old blog posts
 // and pages with a real equivalent are redirected. Anything else returns 404.
 const movedPages = {
+  '/tree-services/': '/tree-removal/',
+  '/find-a-pro/': '/contact-us/',
+  '/find-a-pro/fort-lauderdale/': '/areas/fort-lauderdale-tree-removal/',
+  '/find-a-pro/tree-jaws/': '/contact-us/',
+  '/hurricane-checklist/': '/tree-care-guides/hurricane-tree-preparation/',
+  '/hurricane-checklist/thanks/': '/tree-care-guides/hurricane-tree-preparation/',
   '/fort-lauderdale-tree-removal/': '/areas/fort-lauderdale-tree-removal/',
   '/miami-tree-removal/': '/areas/miami-tree-removal/',
   '/hollywood-tree-service/': '/areas/hollywood-tree-service/',
@@ -19,7 +25,7 @@ const movedPages = {
   '/blog/8-warning-signs-a-tree-on-your-property-needs-to-be-removed-aeb08ad7/': '/tree-care-guides/signs-a-tree-needs-to-be-removed/',
   '/blog/hurricane-season-tree-prep-what-to-do-before-the-storm-hits-b08b8e84/': '/tree-care-guides/hurricane-tree-preparation/',
   '/blog/': '/tree-care-guides/',
-  '/services/': '/tree-services/',
+  '/services/': '/tree-removal/',
   '/service-areas/': '/areas/',
   '/privacy/': '/privacy-policy/',
   '/support/': '/contact-us/',
@@ -49,9 +55,22 @@ export default defineConfig({
   compressHTML: false,
   redirects: movedPages,
   integrations: [
+    {
+      name: 'permanent-redirect-manifest',
+      hooks: {
+        'astro:build:done': async ({ dir }) => {
+          const { writeFile } = await import('node:fs/promises');
+          const lines = Object.entries(movedPages).flatMap(([from, to]) => [
+            `${from} ${to} 301`,
+            `${from.slice(0, -1)} ${to} 301`,
+          ]);
+          await writeFile(new URL('_redirects', dir), lines.join('\n') + '\n');
+        },
+      },
+    },
     sitemap({
       filter: (page) =>
-        !page.includes('/thank-you/') && !Object.keys(movedPages).includes(new URL(page).pathname),
+        !page.includes('/thank-you/') && !page.includes('/hurricane-checklist/thanks/') && !Object.keys(movedPages).includes(new URL(page).pathname),
       serialize: (item) => ({ ...item, lastmod: lastCommit(item.url) }),
     }),
   ],

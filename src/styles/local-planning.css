@@ -1,0 +1,78 @@
+.local-planning-section { padding: clamp(3.5rem, 7vw, 6.5rem) 0 2.5rem; background: #f1f6f2; border-block: 1px solid #e2eae4; }
+.local-planning-layout { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(2.5rem, 5vw, 5rem); }
+.local-story-visual { position: relative; padding: 0 1.5rem 2rem 0; align-self: stretch; min-height: 620px; }
+.local-home-photo { position: absolute; inset: 0 1.5rem 2rem 0; overflow: hidden; border-radius: 1.2rem; background: #163f2b; }
+.local-home-photo picture, .local-home-photo img { display: block; width: 100%; height: 100%; }
+.local-home-photo img { object-fit: cover; object-position: 58% center; }
+.local-home-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, #092c21f5, #12372760 46%, #12372700 80%); }
+.local-home-photo > figcaption { position: absolute; z-index: 1; inset: auto 2rem 2rem; }
+.local-photo-location { display: inline-flex; align-items: center; gap: .4rem; color: #e1ecdb; font-size: .6875rem; letter-spacing: .08em; text-transform: uppercase; }
+.local-photo-location svg { width: 15px; height: 15px; }
+.local-home-photo figcaption p { margin-top: 1.2rem; color: #fff; font-size: clamp(1.7rem, 2.8vw, 2.5rem); line-height: 1.18; font-weight: 650; letter-spacing: -.035em; }
+.local-home-photo figcaption em { display: block; margin-top: .5rem; color: #d0e5ae; font-style: normal; font-size: .875rem; line-height: 1.5; font-weight: 450; letter-spacing: 0; }
+.local-work-photo { position: absolute; right: -1rem; top: 3rem; width: 47%; max-width: 245px; border: 6px solid #f1f6f2; border-radius: 1rem; overflow: hidden; background: #fff; box-shadow: 0 12px 35px #112d2620; }
+.local-work-photo picture, .local-work-photo img { display: block; width: 100%; }
+.local-work-photo img { height: 180px; object-fit: cover; object-position: 45% center; }
+.local-work-photo figcaption { padding: .7rem .8rem; background: #fff; font-size: .6875rem; line-height: 1.6; color: #47654f; }
+.local-section-eyebrow { color: #587c62; font-size: .6875rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.local-planning-content h2 { margin-top: 1rem; color: #1c3c2b; font-size: clamp(1.85rem, 2.8vw, 2.5rem); line-height: 1.18; font-weight: 700; letter-spacing: -.04em; }
+.local-planning-content h2 em { font-style: normal; color: #52765b; }
+.local-section-lead { margin-top: 1.25rem; color: #63796a; font-size: 1rem; line-height: 1.85; }
+.local-project-start { margin-top: 1.8rem; padding: 1.5rem; border: 1px solid #dae6dd; border-radius: .9rem; background: #fff; box-shadow: 0 6px 18px #163c2305; }
+.local-project-heading { display: flex; align-items: center; gap: .85rem; }
+.local-project-icon { display: grid; place-items: center; flex-shrink: 0; width: 42px; height: 46px; background: #eff6f1; color: #007838; border-radius: .6rem; border: 1px solid #dceade; }
+.local-project-icon svg { width: 22px; height: 22px; }
+.local-project-heading h3 { color: #264332; font-size: 1.0625rem; font-weight: 700; }
+.local-project-heading p { margin-top: .3rem; color: #75867a; font-size: .75rem; line-height: 1.5; }
+.local-city-form { margin-top: 1.4rem; }
+.local-city-form label { display: block; color: #3c5845; font-size: .8125rem; font-weight: 600; margin-bottom: .5rem; }
+.local-city-select { display: flex; align-items: center; position: relative; border: 1px solid #ceddd2; border-radius: .6rem; background: #fbfdfb; }
+.local-city-select:focus-within { outline: 2px solid #75a985; outline-offset: 2px; }
+.local-city-select > svg:first-child { position: absolute; left: .85rem; width: 18px; height: 18px; color: #72957c; pointer-events: none; }
+.local-city-select > svg:last-child { position: absolute; right: .85rem; width: 14px; height: 14px; color: #72957c; transform: rotate(90deg); pointer-events: none; }
+.local-city-select select { width: 100%; min-width: 0; min-height: 50px; padding: .8rem 2.4rem; font-size: .9375rem; color: #294b35; appearance: none; border: 0; border-radius: .6rem; background: transparent; cursor: pointer; }
+.local-city-select select:focus-visible { outline: none; }
+.local-calculate-button { display: flex; align-items: center; justify-content: center; gap: .6rem; width: 100%; min-height: 52px; padding: .8rem 1rem; margin-top: .75rem; border: 1px solid #005e2d; border-radius: .6rem; background: #00602d; color: #fff; font-size: .875rem; font-weight: 650; cursor: pointer; transition: background .18s, box-shadow .18s; }
+.local-calculate-button:hover { background: #004a23; box-shadow: 0 4px 12px #005b291a; }
+.local-calculate-button svg { width: 19px; height: 19px; }
+.local-project-links { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .35rem .7rem; margin-top: .9rem; }
+.local-project-links a { color: #51745b; font-size: .75rem; text-decoration: underline; text-underline-offset: 3px; padding-block: .5rem; }
+.local-project-links span { width: 1px; height: 12px; background: #d8e5dc; }
+.local-project-note { display: flex; align-items: center; justify-content: center; gap: .4rem; margin-top: .4rem; color: #75887b; font-size: .6875rem; }
+.local-project-note svg { width: 14px; height: 14px; color: #668f70; }
+.local-model-note { margin-top: 1rem; font-size: .6875rem; color: #7b8d80; line-height: 1.8; }
+.local-guide-discovery { margin-top: 3.3rem; border-top: 1px solid #d8e3da; padding-top: 2rem; }
+.local-guide-heading { display: flex; align-items: end; justify-content: space-between; gap: 1.5rem; }
+.local-guide-heading h3 { margin-top: .65rem; color: #294733; font-size: 1.35rem; font-weight: 650; letter-spacing: -.025em; }
+.local-guide-heading > a { display: inline-flex; align-items: center; gap: .5rem; padding-block: .5rem; color: #496d53; font-size: .8125rem; font-weight: 600; white-space: nowrap; }
+.local-guide-heading > a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.local-guide-heading > a svg { width: 16px; height: 16px; }
+.local-featured-cities { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; margin-top: 1.5rem; }
+.local-featured-cities a { display: flex; align-items: center; gap: .65rem; min-height: 54px; padding: .8rem 1rem; color: #385d43; font-size: .8125rem; font-weight: 550; background: #ffffffa8; border: 1px solid #dce6de; border-radius: .6rem; transition: border-color .18s, background .18s; }
+.local-featured-cities a:hover { background: #fff; border-color: #93b49b; }
+.local-featured-cities svg { width: 16px; height: 16px; color: #799882; flex-shrink: 0; }
+.local-county-links { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1.6rem; color: #7b8e80; font-size: .6875rem; }
+.local-county-links a { color: #5a7862; padding-block: .5rem; }
+.local-county-links a:hover { color: #00602d; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 1023px) { .local-planning-layout { gap: 2rem; } .local-story-visual { padding-right: .5rem; min-height: 650px; } .local-home-photo { right: .5rem; } .local-home-photo > figcaption { inset-inline: 1.5rem; } .local-work-photo { right: -.5rem; width: 60%; } .local-project-start { padding: 1.2rem; } .local-featured-cities { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 767px) {
+  .local-planning-section { padding-top: 3.5rem; }
+  .local-planning-layout { grid-template-columns: 1fr; gap: 2rem; }
+  .local-story-visual { min-height: 400px; padding: 0 1rem 1rem 0; }
+  .local-home-photo { inset: 0 1rem 1rem 0; }
+  .local-home-photo img { object-position: 55% 48%; }
+  .local-home-photo > figcaption { inset: auto 1.5rem 1.5rem; }
+  .local-home-photo figcaption p { font-size: 1.9rem; }
+  .local-work-photo { right: 0; top: 1.5rem; width: 43%; max-width: 210px; border-width: 5px; }
+  .local-work-photo img { height: 140px; }
+  .local-work-photo figcaption { font-size: .625rem; padding: .6rem; }
+  .local-planning-content h2 { font-size: clamp(1.8rem, 6.5vw, 2.5rem); }
+  .local-project-start { padding: 1.4rem; }
+  .local-guide-discovery { margin-top: 2.4rem; }
+  .local-guide-heading { align-items: start; flex-direction: column; gap: .4rem; }
+  .local-featured-cities { gap: .6rem; margin-top: 1rem; }
+  .local-featured-cities a { font-size: .75rem; padding: .7rem; gap: .45rem; }
+  .local-county-links { gap: .3rem 1rem; }
+  .local-county-links > span { width: 100%; }
+}
+@media (max-width: 359px) { .local-story-visual { min-height: 370px; } .local-work-photo img { height: 115px; } .local-home-photo > figcaption { inset-inline: 1rem; } .local-home-photo figcaption p { font-size: 1.7rem; } .local-project-start { padding: 1.1rem; } .local-project-links { gap: .1rem .5rem; } .local-featured-cities { grid-template-columns: 1fr; } }

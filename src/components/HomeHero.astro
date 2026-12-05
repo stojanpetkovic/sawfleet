@@ -1,0 +1,50 @@
+---
+import NavIcon from './NavIcon.astro';
+import '../styles/home-hero.css';
+---
+<section class="home-hero" aria-labelledby="home-hero-title" data-hero>
+  <div class="home-hero-photo" aria-hidden="true">
+    <picture>
+      <source type="image/webp" srcset="/images/stock/canopy-climber-640.webp 640w, /images/stock/canopy-climber-960.webp 960w, /images/stock/canopy-climber-1280.webp 1280w" sizes="(max-width: 767px) 100vw, 85vw" />
+      <img src="/images/stock/canopy-climber-1280.jpg" alt="" width="1280" height="854" fetchpriority="high" loading="eager" decoding="async" />
+    </picture>
+  </div>
+  <div class="home-hero-shade" aria-hidden="true"></div>
+  <div class="planning-wrap home-hero-inner">
+    <div class="home-hero-copy">
+      <p class="home-hero-kicker"><span></span>South Florida tree removal planning</p>
+      <h1 id="home-hero-title">Before the tree<br />comes down,<br /><em>know where you stand.</em></h1>
+      <p class="home-hero-lead">A clearer budget. The right permit guidance.<br class="hero-desktop-break" /> Plan your next move before you hire.</p>
+      <div class="home-hero-actions">
+        <a href="/tree-removal-cost-calculator/" class="hero-action-primary"><NavIcon name="calculator" />Calculate removal cost</a>
+        <a href="/permit-checker/" class="hero-action-secondary"><NavIcon name="permit" />Check my permit</a>
+      </div>
+      <p class="home-hero-promise"><NavIcon name="check" />Free results. No sign-up. Contact details optional.</p>
+    </div>
+    <div class="hero-photo-caption" aria-hidden="true"><span></span><p>Every tree is different.<br /><strong>Start with a plan for yours.</strong></p></div>
+    <div class="home-hero-bottom"><p>Local guidance for your property</p><div><span>Broward</span><span>Miami-Dade</span><span>Palm Beach</span></div><a href="/methodology/">Sources & methodology<NavIcon name="book" /></a></div>
+  </div>
+</section>
+<div class="planning-wrap hero-tool-dock" data-no-reveal>
+  <a class="hero-tool-card" href="/tree-removal-cost-calculator/">
+    <span class="hero-tool-card-icon"><NavIcon name="calculator" /></span>
+    <div><span class="hero-tool-label">The budget question</span><h2>What could removal cost?</h2><p>A planning range based on your tree, access and site conditions.</p></div>
+    <span class="hero-tool-card-link">Calculate cost</span>
+  </a>
+  <a class="hero-tool-card" href="/permit-checker/">
+    <span class="hero-tool-card-icon"><NavIcon name="permit" /></span>
+    <div><span class="hero-tool-label">The permission question</span><h2>Will I need a permit?</h2><p>City-specific guidance, with links to the official source.</p></div>
+    <span class="hero-tool-card-link">Check rules</span>
+  </a>
+  <p class="hero-tool-disclaimer">Planning estimates and guidance, not contractor quotes or permit approvals.</p>
+</div>
+<script>
+  // Keep the mobile quick bar for scrolling, without duplicating visible hero actions.
+  const actions = document.querySelector('.home-hero-actions');
+  if (actions && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      document.documentElement.classList.toggle('hero-actions-visible', entries[0].isIntersecting);
+    }, { threshold: 0.1 });
+    observer.observe(actions);
+  }
+</script>

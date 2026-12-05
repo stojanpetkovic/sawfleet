@@ -1,18 +1,12 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
+import AreaPlanningCopy from "./AreaPlanningCopy.astro";
 import PageHero from "./PageHero.astro";
-import SectionHeading from "./SectionHeading.astro";
-import HowItWorks from "./HowItWorks.astro";
+import ToolLinks from "./ToolLinks.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
 import Faq from "./Faq.astro";
-import Disclosure from "./Disclosure.astro";
-import CtaBand from "./CtaBand.astro";
-import SplitSection from "./SplitSection.astro";
-import ProSpotlight from "./ProSpotlight.astro";
-import CoverageBanner from "./CoverageBanner.astro";
-import AreaInterest from "./AreaInterest.astro";
 import { places } from "../data/places";
 import { isActivePlace } from "../config/coverage";
-import { jurisdictions, otherCity, stateRule, type CountyId } from "../data/permits";
+import { jurisdictions, otherCity, type CountyId } from "../data/permits";
 import type { PhotoKey } from "../config/photos";
 import type { FaqItem } from "./Faq.astro";
 
@@ -37,19 +31,11 @@ interface Props {
   notes: string;
   trees: { name: string; note: string }[];
 }
-const { city, county, title, description, lead, intro, conditions, permitId, nearby, faqs, image, image2, image3, notes, trees } = Astro.props;
+const { city, county, conditions, permitId, nearby, faqs, notes, trees, image } = Astro.props;
 
 const here = places.find((p) => Astro.url.pathname === `/areas/${p.slug}/`);
 const active = here ? isActivePlace(here.id) : false;
 
-// Pages for places we do not cover yet say so, in the title, description and text.
-const pageTitle = active ? title : `Tree Removal in ${city}, FL | Permits & Costs`;
-const pageDescription = active
-  ? description
-  : `Tree removal in ${city}, FL: local conditions, permit rules and costs, plus how to get connected with a tree professional.`;
-const pageLead = active
-  ? lead
-  : `Local conditions, permit rules and costs for ${city}. We are adding tree professionals here, so tell us what you need.`;
 const fixFaq = (a: string) =>
   active
     ? a
@@ -67,114 +53,14 @@ const permitSource = rule?.source ?? fallback.source;
 const permitPhone = rule?.phone;
 const checkerHref = `/permit-checker/?j=${rule ? rule.id : `other-${countyId}`}`;
 
-const services = [
-  { name: "Tree Removal", href: "/tree-removal/", text: "Removal of dead, leaning, storm-damaged and unwanted trees, including large trees close to homes." },
-  { name: "Emergency Tree Removal", href: "/emergency-tree-removal/", text: "Urgent requests for trees on a house, car, fence or driveway after a storm." },
-  { name: "Tree Trimming", href: "/tree-trimming/", text: "Trimming, pruning and palm work to keep trees healthy and clear of the house." },
-  { name: "Stump Grinding", href: "/stump-grinding/", text: "Grinding the stump below ground so you can lay sod, plant or build again." },
-  { name: "Arborist Assessments", href: "/certified-arborist/", text: "Tree health and risk reports, including documentation for a permit or the state exemption." },
-];
+
 ---
-
-<BaseLayout title={pageTitle} description={pageDescription} area={active ? { name: city, type: "City", county } : undefined}>
-  <PageHero badge={`${city}, FL`} title={`Tree Removal in ${city}, FL`} lead={pageLead} image={image} />
-
-  <CoverageBanner place={city} state={active ? "active" : "waiting"} city={city} />
-
-  <SplitSection title={`Tree Removal in ${city}`} html={intro.map((p) => `<p>${p}</p>`).join("")} image={image2} />
-
-  <section class="bg-secondary-50 py-section">
-    <div class="mx-auto max-w-site px-4 sm:px-6">
-      <SectionHeading topper="What you can request" title={`Tree Help Available in ${city}`} />
-      <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" role="list">
-        {
-          services.map((s) => (
-            <li>
-              <a href={s.href} class="card group flex h-full flex-col p-6">
-                <h3 class="font-heading text-h3 font-semibold">{s.name}</h3>
-                <p class="mt-2 flex-1 text-sm leading-relaxed text-text-muted">{s.text}</p>
-                <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary group-hover:text-primary-900">
-                  Learn more <span class="transition group-hover:translate-x-0.5" aria-hidden="true">→</span>
-                </span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-
-  <section class="py-section">
-    <div class="mx-auto max-w-site px-4 sm:px-6">
-      <SectionHeading topper="Local conditions" title={`Why Trees Become a Problem in ${city}`} />
-      <ul class="grid gap-6 md:grid-cols-2" role="list">
-        {
-          conditions.map((c) => (
-            <li class="rounded-xl border border-secondary-200 bg-secondary-50 p-6">
-              <h3 class="font-heading text-h3 font-semibold">{c.name}</h3>
-              <p class="mt-2 text-sm leading-relaxed text-text-muted">{c.note}</p>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-
-  <SplitSection topper="Local notes" title={`What to Know About Trees in ${city}`} html={notes} image={image3} reverse tone="tint" />
-
-  <section class="py-section">
-    <div class="mx-auto max-w-site px-4 sm:px-6">
-      <SectionHeading topper="Common trees" title={`Trees Most Often Involved in ${city}`} description="The species that most often come up in removal and trimming requests in this part of South Florida." />
-      <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3" role="list">
-        {trees.map((t) => (
-          <li class="card p-6">
-            <h3 class="font-heading text-h3 font-semibold text-secondary-900">{t.name}</h3>
-            <p class="mt-2 leading-relaxed text-secondary-600">{t.note}</p>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <HowItWorks title={`Getting an Estimate in ${city}`} />
-
-  <section class="py-section">
-    <div class="mx-auto max-w-4xl px-4 sm:px-6">
-      <h2 class="mb-8 font-heading text-h2 font-bold text-secondary-900">Tree Removal Permits in {city}</h2>
-      <div class="prose-sf max-w-none">
-        {rule && <p><strong>{rule.headline}</strong></p>}
-        <p>{permitSummary}</p>
-        <p>
-          Source: <a href={permitSource.url} target="_blank" rel="noopener noreferrer">{permitSource.label}</a>
-          {permitPhone && <> · Phone to confirm: {permitPhone}</>}
-        </p>
-        <p>{stateRule.text} Always confirm with the city before work starts.</p>
-        <p>
-          <a href={checkerHref} class="btn btn-accent !text-black no-underline">Check my tree in the permit checker</a>
-        </p>
-        <p>
-          Read more in our guide to <a href="/tree-removal-permits/">tree removal permits in South Florida</a>.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  {!active && <AreaInterest place={city} />}
-
-  <Faq faqs={pageFaqs} title={`Tree Removal in ${city}: Common Questions`} />
-
-  <ProSpotlight county={countyId} place={city} />
-
-  <section class="border-t border-border py-12">
-    <div class="mx-auto max-w-4xl px-4 text-center sm:px-6">
-      <h2 class="font-heading text-h3 font-semibold normal-case">Nearby Areas</h2>
-      <ul class="mt-6 flex flex-wrap justify-center gap-3">
-        <li><a href="/areas/" class="block rounded-md border border-border px-5 py-2 text-sm font-semibold text-text hover:border-primary hover:text-primary">All service areas</a></li>
-        {nearby.map((n) => <li><a href={n.href} class="block rounded-md border border-border px-5 py-2 text-sm font-semibold text-text hover:border-primary hover:text-primary">{n.name}</a></li>)}
-      </ul>
-      <div class="mt-8 text-left"><Disclosure variant="card" /></div>
-    </div>
-  </section>
-
-  <CtaBand title={`Need Tree Removal in ${city}?`} text={active ? undefined : `Send a request and we will try to match you with a professional. We are adding professionals in ${city} and cannot promise a response yet.`} />
+<BaseLayout title={`Tree Removal in ${city}: Costs & Permit Guide`} description={`Plan tree removal in ${city}, Florida. Calculate a removal budget, check local permit guidance and optionally request a professional quote.`}>
+<PageHero badge={`${county} · Local planning guide`} title={`Tree removal in ${city}: costs & permits`} lead="Start with a budget, check the local rules, then decide whether you want a site-specific quote." image={image} actions={false} />
+<section class="planning-wrap py-8"><ToolLinks city={city} permitId={permitId} /></section>
+<section class="planning-wrap pb-12 area-local-overview"><div class="prose-sf"><h2>What affects removal costs in {city}?</h2><p>Height, trunk size, equipment access and nearby buildings determine how much work a removal needs. Our calculator uses regional planning assumptions; it does not claim a separate {city} price survey.</p><div set:html={notes} /><h3>Local conditions to consider</h3><ul>{conditions.map(c=><li><strong>{c.name}:</strong> {c.note}</li>)}</ul></div><aside class="planning-note area-permit-note"><span class="eyebrow">Before you cut</span><h2 class="mt-3">Permit guidance for {city}</h2><p>{permitSummary}</p><a href={permitSource.url} target="_blank" rel="noopener noreferrer" class="inline-block mt-4 underline text-primary-800">{permitSource.label}</a><a href={checkerHref} class="btn btn-primary mt-5">Check my property & tree</a><p class="text-sm">Confirm current requirements with the authority. This guide is not a permit approval.</p></aside></section>
+<section class="planning-local"><div class="planning-wrap py-12"><h2 class="font-heading text-2xl font-bold">Common trees & project considerations</h2><div class="planning-steps mt-7">{trees.map(t=><article><h3>{t.name}</h3><p>{t.note}</p></article>)}</div></div></section>
+<AreaPlanningCopy place={city} county={county} trees={trees} nearby={nearby} />
+<section class="planning-wrap py-12"><div class="planning-note"><h2>Want a quote for your actual tree?</h2><p>{active ? 'Matching is active in this area. You can share your project with an independent professional for review.' : `We are adding professionals in ${city}. You can share your project, but we cannot promise a match or response yet.`} Your tools are free to use either way.</p><a href={`/contact-us/?city=${encodeURIComponent(city)}`} class="btn btn-primary mt-5">Discuss your project</a></div><nav aria-label="Nearby city guides" class="flex flex-wrap gap-5 mt-8">{nearby.map(n=><a href={n.href} class="underline text-primary-800">{n.name}</a>)}</nav></section>
+<Faq faqs={pageFaqs} />
 </BaseLayout>

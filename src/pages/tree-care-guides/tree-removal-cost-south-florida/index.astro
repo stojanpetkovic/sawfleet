@@ -1,8 +1,13 @@
 ---
+import { sizeBands } from "../../../lib/tree-cost";
 import GuideLayout from "../../../layouts/GuideLayout.astro";
 ---
 
 <GuideLayout slug="tree-removal-cost-south-florida">
+  <h2>Start with a budget for your tree</h2>
+  <p>Use our <a href="/tree-removal-cost-calculator/">free tree removal cost calculator</a> to adjust for access, nearby structures, condition and stump grinding. These base budgets assume a standing tree with clear surroundings and open access, including routine hauling.</p>
+  <table><thead><tr><th>Tree height</th><th>Base planning range</th></tr></thead><tbody>{Object.values(sizeBands).map(b=><tr><td>{b.label}</td><td>${b.low.toLocaleString('en-US')}–${b.high.toLocaleString('en-US')}</td></tr>)}</tbody></table>
+  <p>These are broad model assumptions, not quotes. Permit fees, reports, replacement trees, crane work and restoration are excluded. Read the <a href="/methodology/">sources and methodology</a>.</p>
   <p>
     "How much will it cost?" is the first question almost everyone asks about removing a tree. The honest answer is
     that two trees of the same height can cost very different amounts, because the price depends far more on

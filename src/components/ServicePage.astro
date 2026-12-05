@@ -1,4 +1,5 @@
 ---
+import ToolLinks from "./ToolLinks.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "./PageHero.astro";
 import SectionHeading from "./SectionHeading.astro";
@@ -40,8 +41,9 @@ const { title, description, service, badge, h1, lead, intro, coversTitle, covers
 ---
 
 <BaseLayout title={title} description={description} service={service}>
-  <PageHero badge={badge} title={h1} lead={lead} image={image} />
+  <PageHero badge="TREE PROJECT PLANNING" title={h1} lead={lead} image={image} actions={false} />
 
+  <section class="planning-wrap py-8"><ToolLinks /></section>
   <SplitSection title={introTitle} html={intro.map((p) => `<p>${p}</p>`).join("")} image={introImage} />
 
   <section class="bg-secondary-50 py-section">

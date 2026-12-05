@@ -1,0 +1,27 @@
+---
+import { places } from '../data/places';
+import { isActivePlace } from '../config/coverage';
+const { source = 'project' } = Astro.props;
+---
+<form method="post" data-lead-form={source} data-lead-ignore data-project-request class="space-y-5 shared-project-form">
+  <input type="hidden" name="project_summary" data-project-summary />
+  <input type="hidden" name="estimate_range" data-estimate-range />
+  <input type="hidden" name="permit_summary" data-permit-summary />
+  <input type="hidden" name="coverage_status" data-project-coverage />
+  <input type="hidden" name="service" value="Tree Removal" />
+  <div class="project-form-heading"><span>Your project request</span><h2>Where can we reach you?</h2><p>Fields marked * are required. Sending a request does not book a job.</p></div>
+  <div class="grid gap-5 sm:grid-cols-2">
+    <label><span class="field-label">Your name *</span><input class="field-input" name="name" autocomplete="name" required maxlength="100" /></label>
+    <label><span class="field-label">Phone *</span><input class="field-input" name="phone" type="tel" autocomplete="tel" required maxlength="40" /></label>
+    <label><span class="field-label">Email (optional)</span><input class="field-input" name="email" type="email" autocomplete="email" maxlength="200" /></label>
+    <label><span class="field-label">Project city *</span><select class="field-input" name="city" data-project-city required><option value="">Choose your city</option>{places.map(p=><option value={p.name} data-active={isActivePlace(p.id)?'yes':'no'}>{p.name}</option>)}<option value="Other South Florida city" data-active="no">Other South Florida city</option></select></label>
+  </div>
+  <p data-project-coverage-note class="text-sm text-secondary-600">Matching is active in the Fort Lauderdale area. Elsewhere we will try to find a professional, but cannot promise a response.</p>
+  <label class="block"><span class="field-label">When are you planning the work?</span><select name="timeline" class="field-input"><option>Researching / flexible</option><option>Within a month</option><option>Within a week</option><option>Urgent — please review</option></select></label>
+  <label class="block"><span class="field-label">Anything else about the tree?</span><textarea name="message" rows="3" class="field-input" maxlength="3000" placeholder="Access, tree condition, your city if not listed, or questions for the professional"></textarea></label>
+  <input name="website_hp" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+  <label class="flex items-start gap-3 text-sm leading-relaxed"><input type="checkbox" name="contact_consent" value="yes" required class="mt-1 size-5 shrink-0" /><span>I agree that SF Tree Removal may contact me about this project and share my request with an independent professional who may respond. I have read the <a href="/privacy-policy/" class="underline">Privacy Policy</a>. No obligation to hire.</span></label>
+  <p data-lead-error hidden role="alert" class="rounded-xl bg-red-50 p-4 text-red-800"></p>
+  <button type="submit" class="btn btn-primary w-full sm:w-auto">Send my project request</button>
+  <p class="text-sm text-secondary-500">Your calculator result is free. A professional sets the final price after reviewing the property. We do not perform the work.</p>
+</form>

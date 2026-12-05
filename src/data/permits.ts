@@ -36,7 +36,7 @@ export const counties: Record<CountyId, string> = {
 export const stateRule = {
   label: 'Florida Statute 163.045',
   url: 'https://m.flsenate.gov/Statutes/163.045',
-  text: 'On residential property (a detached single-family home), a local government may not require a permit, application, fee or replacement tree to prune, trim or remove a tree when the owner has documentation from an ISA certified arborist or a Florida licensed landscape architect that the tree poses an unacceptable risk to people or property. It does not cover mangroves, condominiums, common areas or vacant land.',
+  text: 'On residential property (a detached single-family home), a local government may not require a permit, application, fee or replacement tree to prune, trim or remove a tree when the owner has documentation from an ISA certified arborist or a Florida licensed landscape architect that the tree poses an unacceptable risk to people or property. The signed documentation must follow the statutory on-site risk assessment procedure and establish that removal is the only practical way to reduce risk below moderate. It does not cover mangroves, condominiums, common areas or vacant land.',
 };
 
 export const jurisdictions: Jurisdiction[] = [

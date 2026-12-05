@@ -1,115 +1,62 @@
 ---
-import { business } from "../config/business";
-import Disclosure from "./Disclosure.astro";
-const year = new Date().getFullYear();
-
-const cols = [
-  {
-    title: "Services",
-    links: [
-      { label: "Tree Removal", href: "/tree-removal/" },
-      { label: "Emergency Tree Removal", href: "/emergency-tree-removal/" },
-      { label: "Tree Trimming", href: "/tree-trimming/" },
-      { label: "Stump Grinding", href: "/stump-grinding/" },
-      { label: "Arborist Assessments", href: "/certified-arborist/" },
-    ],
-  },
-  {
-    title: "Service Areas",
-    links: [
-      { label: "Miami", href: "/areas/miami-tree-removal/" },
-      { label: "Fort Lauderdale", href: "/areas/fort-lauderdale-tree-removal/" },
-      { label: "Hollywood", href: "/areas/hollywood-tree-service/" },
-      { label: "Pembroke Pines", href: "/areas/pembroke-pines-tree-removal/" },
-      { label: "Boca Raton", href: "/areas/boca-raton-tree-removal/" },
-      { label: "Pompano Beach", href: "/areas/pompano-beach-tree-removal/" },
-      { label: "West Palm Beach", href: "/areas/west-palm-beach-tree-removal/" },
-      { label: "Boynton Beach", href: "/areas/boynton-beach-tree-removal/" },
-      { label: "Jupiter", href: "/areas/jupiter-tree-removal/" },
-      { label: "All 28 cities and map", href: "/areas/" },
-    ],
-  },
-  {
-    title: "Resources",
-    links: [
-      { label: "How It Works", href: "/how-it-works/" },
-      { label: "Free Tree Removal", href: "/free-tree-removal/" },
-      { label: "Permit Checker", href: "/permit-checker/" },
-      { label: "Hurricane Checklist", href: "/hurricane-checklist/" },
-      { label: "Blog: Tree Care Guides", href: "/tree-care-guides/" },
-      { label: "Permits & Regulations", href: "/tree-removal-permits/" },
-      { label: "FAQ", href: "/faq/" },
-      { label: "About Us", href: "/about-us/" },
-      { label: "Find a Pro", href: "/find-a-pro/" },
-      { label: "For Tree Pros", href: "/for-pros/" },
-      { label: "Contact Us", href: "/contact-us/" },
-    ],
-  },
+import { business } from '../config/business';
+import NavIcon from './NavIcon.astro';
+import '../styles/footer.css';
+const essentials = [
+  { href: '/tree-removal-cost-calculator/', label: 'Cost calculator', icon: 'calculator' as const },
+  { href: '/permit-checker/', label: 'Permit checker', icon: 'permit' as const },
+  { href: '/contact-us/', label: 'Discuss your project', icon: 'project' as const },
+];
+const groups = [
+  { title: 'Local guidance', links: [
+    { href: '/areas/', label: 'All city & county guides' },
+    { href: '/areas/broward-county-tree-removal/', label: 'Broward County' },
+    { href: '/areas/miami-dade-county-tree-removal/', label: 'Miami-Dade County' },
+    { href: '/areas/palm-beach-county-tree-removal/', label: 'Palm Beach County' },
+    { href: '/tree-care-guides/', label: 'Tree care resources' },
+  ] },
+  { title: 'About the service', links: [
+    { href: '/how-it-works/', label: 'How it works' },
+    { href: '/methodology/', label: 'Sources & methodology' },
+    { href: '/about-us/', label: 'About SF Tree Removal' },
+    { href: '/for-pros/', label: 'For tree professionals' },
+  ] },
 ];
 ---
-
-<footer class="bg-dark text-surface/80">
-  <div class="mx-auto max-w-site px-4 py-9 sm:px-6 sm:py-12 lg:py-16">
-
-    <div class="grid grid-cols-2 gap-x-6 gap-y-6 sm:gap-10 lg:grid-cols-4">
-      <!-- Brand -->
-      <div class="col-span-2 lg:col-span-1">
-        <a href="/" class="inline-block rounded-2xl bg-white p-3 sm:p-4 shadow-lg transition hover:scale-[1.02]" aria-label="SF Tree Removal, home">
-          <img src="/images/logo-full-360.png" srcset="/images/logo-full-360.png 1x, /images/logo-full-720.png 2x" alt="SF Tree Removal: fast, safe, professional" width="260" height="95" class="h-[56px] w-auto sm:h-[76px]" loading="lazy" />
-        </a>
-        <Disclosure variant="short" class="mt-4 max-w-xs text-surface/70 sm:mt-5" />
-        <div class="mt-5 flex items-center gap-4">
-          <a href={business.profiles.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="text-surface/60 transition-colors hover:text-white">
-            <svg class="size-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" /></svg>
-          </a>
-          <a href={business.profiles.google} target="_blank" rel="noopener noreferrer" aria-label="Google Business Profile" class="text-surface/60 transition-colors hover:text-white">
-            <svg class="size-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z" /></svg>
-          </a>
-        </div>
-      </div>
-
-      {
-        cols.map((c) => (
-          <details class="footer-col col-span-2 border-t border-surface/10 py-1 sm:col-span-1 sm:border-0 sm:py-0" data-footer-col>
-            <summary class="flex cursor-pointer list-none items-center justify-between py-3 font-heading text-sm font-semibold uppercase tracking-wide text-white sm:cursor-default sm:pointer-events-none sm:py-0">
-              {c.title}
-              <svg class="footer-chevron size-4 transition-transform sm:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" /></svg>
-            </summary>
-            <ul class="grid grid-cols-2 gap-x-6 gap-y-2 pb-3 sm:mt-3 sm:block sm:space-y-2 sm:pb-0">
-              {c.links.map((l) => <li><a href={l.href} class="text-sm transition-colors hover:text-white">{l.label}</a></li>)}
-            </ul>
-          </details>
-        ))
-      }
+<footer class="site-footer" aria-label="Site footer">
+  <div class="planning-wrap">
+    <div class="footer-main">
+      <div class="footer-identity"><a href="/" class="footer-brand"><span><img src="/images/logo.png" width="42" height="46" alt="" /></span><div>SF Tree Removal<small>South Florida · Costs & permits</small></div></a><p>Better information before the work begins. Free budget estimates and local permit guidance for your South Florida tree project.</p><div class="footer-region"><NavIcon name="pin" /><span>Broward · Miami-Dade · Palm Beach</span></div></div>
+      <nav class="footer-essential" aria-label="Essential planning links"><h2>Start here</h2>{essentials.map(e=><a href={e.href}><NavIcon name={e.icon} /><span>{e.label}</span></a>)}</nav>
+      {groups.map(g=><details class="footer-group" data-footer-group><summary><span>{g.title}</span><NavIcon name="chevron" /></summary><nav aria-label={g.title}>{g.links.map(l=><a href={l.href}>{l.label}</a>)}</nav></details>)}
     </div>
-
-    <div class="mt-8 flex flex-col items-center justify-between gap-3 border-t border-surface/10 pt-6 text-sm sm:flex-row">
-      <div class="text-center sm:text-left">
-        <p>&copy; {year} {business.name}. All rights reserved.</p>
-        <p class="mt-1 text-xs text-surface/60">
-          Website by <a href="https://webtano.com" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">WebTano</a>
-        </p>
-      </div>
-      <div class="flex items-center gap-6">
-        <a href="/privacy-policy/" class="hover:text-white">Privacy Policy</a>
-        <a href="/terms/" class="hover:text-white">Terms &amp; Conditions</a>
-      </div>
-    </div>
+    <div class="footer-disclosure"><NavIcon name="book" /><p>SF Tree Removal is a planning and referral service. We do not perform tree work. Calculator results are budget estimates, not contractor quotes or permit approvals. Professional availability varies by city.</p></div>
+    <div class="footer-bottom"><div class="footer-copyright"><span>© {new Date().getFullYear()} {business.name}</span><span class="footer-credit">Website by <a href="https://webtano.com" target="_blank" rel="noopener noreferrer">WebTano</a></span></div><nav aria-label="Legal information"><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms & Conditions</a></nav></div>
   </div>
 </footer>
-
-<style>
-  .footer-col[open] .footer-chevron { transform: rotate(180deg); }
-  .footer-col > summary::-webkit-details-marker { display: none; }
-  @media (min-width: 640px) {
-    .footer-col::details-content { content-visibility: visible; display: block; }
-  }
-</style>
-
 <script>
-  // Columns are accordions on phones and always open from the sm breakpoint up.
-  const mq = window.matchMedia("(min-width: 640px)");
-  const sync = () => document.querySelectorAll<HTMLDetailsElement>("[data-footer-col]").forEach((d) => { if (mq.matches) d.open = true; });
+  const groups = [...document.querySelectorAll<HTMLDetailsElement>('[data-footer-group]')];
+  const desktop = window.matchMedia('(min-width: 1024px)');
+  const mobileState = new Map<HTMLDetailsElement, boolean>();
+  const sync = () => {
+    for (const group of groups) {
+      const summary = group.querySelector('summary')!;
+      if (desktop.matches) {
+        mobileState.set(group, group.open);
+        group.open = true;
+        summary.tabIndex = -1;
+        summary.setAttribute('aria-disabled', 'true');
+      } else {
+        group.open = mobileState.get(group) || false;
+        summary.removeAttribute('tabindex');
+        summary.removeAttribute('aria-disabled');
+        if (!group.open && group.contains(document.activeElement)) summary.focus({preventScroll:true});
+      }
+    }
+  };
+  groups.forEach(group => group.querySelector('summary')?.addEventListener('click', event => {
+    if (desktop.matches) event.preventDefault();
+  }));
   sync();
-  mq.addEventListener("change", sync);
+  desktop.addEventListener('change', sync);
 </script>

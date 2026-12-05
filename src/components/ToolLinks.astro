@@ -1,0 +1,9 @@
+---
+const { city = '', permitId = '' } = Astro.props;
+const cost = `/tree-removal-cost-calculator/${city ? `?city=${encodeURIComponent(city)}` : ''}`;
+const permit = `/permit-checker/${permitId ? `?j=${encodeURIComponent(permitId)}` : ''}`;
+---
+<div class="tool-links" data-no-reveal>
+  <div><span class="eyebrow">Free planning tools</span><h2>{city ? `Plan your tree removal in ${city}` : 'Know the budget. Check the permit.'}</h2><p>See your result before sharing any contact details.</p></div>
+  <div class="flex flex-wrap gap-3"><a href={cost} class="btn btn-accent">Calculate removal cost</a><a href={permit} class="btn btn-outline">Check permit rules</a></div>
+</div>

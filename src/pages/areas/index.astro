@@ -1,104 +1,24 @@
 ---
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import PageHero from "../../components/PageHero.astro";
-import Disclosure from "../../components/Disclosure.astro";
-import CtaBand from "../../components/CtaBand.astro";
-import SplitSection from "../../components/SplitSection.astro";
-import SectionHeading from "../../components/SectionHeading.astro";
-import AreaMap from "../../components/AreaMap.astro";
-import { counties, type CountyId } from "../../data/permits";
-import { countyPages, placeHref, placesIn, places } from "../../data/places";
-import { isActivePlace, coverage } from "../../config/coverage";
-
-const title = "Service Areas | Tree Removal in South Florida";
-const description =
-  "Free tree removal estimates from independent local pros in Miami, Fort Lauderdale, Hollywood, Pembroke Pines, Boca Raton and across South Florida.";
-
-const countyList = (Object.keys(counties) as CountyId[]).map((id) => ({
-  id,
-  name: counties[id],
-  href: countyPages[id],
-  cities: placesIn(id).map((p) => ({ name: p.name, href: placeHref(p) })),
-}));
+import PageHero from '../../components/PageHero.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { places } from '../../data/places';
+import { counties, type CountyId } from '../../data/permits';
+import ToolLinks from '../../components/ToolLinks.astro';
 ---
+<BaseLayout title="South Florida Tree Removal: City Cost & Permit Guides" description="Find tree removal planning guides for 28 South Florida cities. Check local permit rules and calculate a budget for your project.">
+<PageHero badge="Broward · Miami-Dade · Palm Beach" title="Start with your city." lead="Local permit guidance and tree considerations, linked to our free cost calculator. Tool coverage does not mean a contractor is available in every city." image="beach-palms" actions={false} />
+<section class="planning-wrap pt-10 pb-12"><ToolLinks /></section>
+<section class="planning-wrap pt-10 pb-16 space-y-12">{Object.entries(counties).map(([id,name])=><div><h2 class="font-heading text-2xl font-bold mb-5"><a href={`/areas/${id}-county-tree-removal/`}>{name}</a></h2><div class="local-grid">{places.filter(p=>p.county===id as CountyId).map(p=><a href={`/areas/${p.slug}/`}>{p.name}<span>Cost & permit planning</span></a>)}</div></div>)}</section>
+<section class="planning-wrap area-planning-copy"><div class="prose-sf area-copy">
+<h2>Tree removal costs and permit guidance in South Florida</h2>
+<p>A tree removal project starts with the property, not just the name of the city. The size and condition of the tree, equipment access, nearby structures and the work you want included all shape the budget. Our local guides bring those planning questions together with the source information to check before arranging removal.</p>
+<p>Browse <a href="/areas/broward-county-tree-removal/">Broward County</a>, <a href="/areas/miami-dade-county-tree-removal/">Miami-Dade County</a> or <a href="/areas/palm-beach-county-tree-removal/">Palm Beach County</a>, then open the guide for your city. You will find local tree considerations, permit guidance and a direct route to the cost calculator. These pages provide planning information; they do not mean that a professional is available in every location.</p>
+<h3>Build a budget around the tree and the site</h3>
+<p>Use the <a href="/tree-removal-cost-calculator/">South Florida tree removal cost calculator</a> to select the approximate height, number of similar trees, access, condition and nearby structures. Routine removal and hauling form the starting range, with an optional stump grinding allowance. Permit fees, arborist reports, replacement planting, crane work and restoration are excluded. The <a href="/methodology/">calculation methodology</a> explains the published sources and regional assumptions behind the result.</p>
+<h3>Check the address before applying county guidance</h3>
+<p>Choose the local guide that matches the property address and use the <a href="/permit-checker/">tree removal permit checker</a> to look up the relevant guidance. Confirm current requirements with the authority listed in the result. If the tree is in an association common area, beside a road or outside your property boundaries, explain that when asking which approvals apply. A general guide cannot decide the requirements for an individual site.</p>
+<h3>Turn your research into a clearer project request</h3>
+<p>When you are ready for a quote, describe the tree, access route, nearby buildings and whether you want debris hauling and stump grinding included. Ask each professional to price the same written scope so you can compare the offers. Sending an <a href="/contact-us/">optional project request</a> lets us try to match you with an independent professional where available. You decide whether to proceed and agree the price and schedule directly with the professional.</p>
+</div></section>
 
-<BaseLayout title={title} description={description} pageType="CollectionPage">
-  <PageHero
-    badge="SERVICE AREAS"
-    title="Tree Removal Across South Florida"
-    lead="We connect property owners in Miami-Dade, Broward and Palm Beach County with independent local tree care professionals."
-    image="beach-palms"
-  />
-
-  <section id="coverage" class="scroll-mt-28 bg-secondary-50 py-section">
-    <div class="mx-auto max-w-4xl px-4 sm:px-6">
-      <SectionHeading topper="Coverage" title="Where We Are Active" description={`Active now: ${coverage.activeLabel}. Everywhere else we are adding professionals: send a request and we try to match you, with no promise of a response.`} />
-      <div class="grid gap-6 md:grid-cols-2">
-        <div class="card-static border-primary-300 p-6">
-          <p class="mb-3 inline-block rounded-full bg-primary-600 px-3 py-1 text-xs font-bold uppercase tracking-wide text-white">Active now</p>
-          <ul class="space-y-2">{places.filter((p) => isActivePlace(p.id)).map((p) => <li><a href={placeHref(p)} class="font-semibold text-primary-800 hover:underline">{p.name}</a></li>)}</ul>
-          <p class="mt-4 text-sm text-secondary-600">An independent professional contacts you with a free estimate. <a href="/find-a-pro/fort-lauderdale/" class="font-semibold text-primary-700 underline">See who is listed</a>.</p>
-        </div>
-        <div class="card-static p-6">
-          <p class="mb-3 inline-block rounded-full bg-amber-500 px-3 py-1 text-xs font-bold uppercase tracking-wide text-black">Being added</p>
-          <ul class="grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm">{places.filter((p) => !isActivePlace(p.id)).map((p) => <li><a href={placeHref(p)} class="text-secondary-700 hover:text-primary-700 hover:underline">{p.name}</a></li>)}</ul>
-          <p class="mt-4 text-sm text-secondary-600">Tree company in one of these cities? <a href="/for-pros/" class="font-semibold text-primary-700 underline">Get listed</a>.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="py-section">
-    <div class="mx-auto max-w-site px-4 sm:px-6">
-      <SectionHeading topper="Interactive map" title="Find Your City on the Map" description={`${places.length} cities across three counties. Select a county to focus, then a city for its page.`} />
-      <AreaMap />
-    </div>
-  </section>
-
-  <section class="bg-white py-section">
-    <div class="mx-auto max-w-site px-4 sm:px-6">
-      <div class="prose-sf mx-auto max-w-3xl text-center">
-        <p>
-          Pick your city for local conditions, permit notes and common questions, or go straight to the
-          <a href="/contact-us/">contact form</a>. Not on the list? Ask: the professionals we connect you with work across
-          each county.
-        </p>
-      </div>
-      <div class="mt-16 grid gap-8 md:grid-cols-3">
-        {
-          countyList.map((c) => (
-            <div class="rounded-xl bg-secondary-50 p-8">
-              <h2 class="text-xl font-bold text-text">
-                {c.href ? <a href={c.href} class="hover:text-primary-900">{c.name}</a> : c.name}
-              </h2>
-              <ul class="mt-6 space-y-3">
-                {
-                  c.cities.map((city) => (
-                    <li>
-                      <a href={city.href} class="block rounded-lg bg-primary-600 px-5 py-3 font-medium text-white shadow-md transition hover:bg-primary-700">
-                        {city.name} ↗
-                      </a>
-                    </li>
-                  ))
-                }
-              </ul>
-              {c.href && <a href={c.href} class="mt-6 inline-block font-semibold text-primary hover:underline">County overview ↗</a>}
-            </div>
-          ))
-        }
-      </div>
-      <div class="mx-auto mt-14 max-w-3xl"><Disclosure variant="card" /></div>
-    </div>
-  </section>
-
-  <SplitSection
-    topper="Three counties"
-    title="Miami-Dade, Broward and Palm Beach County"
-    image="crane-lift"
-    reverse
-    tone="tint"
-    html={`<p><strong>Miami-Dade</strong> has the largest canopy and the most variety, from live oaks and banyans to palms and mango trees, on limestone with shallow roots. <strong>Broward</strong> is dense suburbs and waterfront, where trees stand close to houses, pools and canals. <strong>Palm Beach County</strong> mixes coastal barrier islands with inland communities and large lots.</p><p>Tree rules, permits and associations differ by city, so each city page notes what to check. If your city is not listed, send a request and tell us where the tree is.</p>`}
-  />
-
-  <CtaBand title="Request a Free Estimate in Your City" />
 </BaseLayout>

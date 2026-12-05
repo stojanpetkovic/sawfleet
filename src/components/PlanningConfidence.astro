@@ -1,0 +1,28 @@
+---
+import NavIcon from './NavIcon.astro';
+import '../styles/planning-confidence.css';
+const principles = [
+  { icon: 'calculator' as const, title: 'A useful range, with the assumptions in view.', text: 'Your budget starts with published regional pricing and the details you select. See what is included, what is excluded and how the calculation works.' },
+  { icon: 'permit' as const, title: 'Local guidance, connected to its source.', text: 'Permit results link to the relevant official information. Confirm the current requirements for your property with the city or county before work starts.' },
+  { icon: 'check' as const, title: 'Your result first. Your decision after.', text: 'Explore both tools without an account or contact details. Ask for help when you are ready, with no obligation to hire.' },
+];
+---
+<section class="confidence-section" aria-labelledby="confidence-heading" data-no-reveal>
+  <div class="planning-wrap">
+    <div class="confidence-layout">
+      <div class="confidence-copy">
+        <p class="confidence-eyebrow">Clarity you can build on</p>
+        <h2 id="confidence-heading">Good planning starts<br />with honest answers.</h2>
+        <p class="confidence-lead">You deserve to know what is behind the number, what still needs checking and what happens next.</p>
+        <ul class="confidence-principles">{principles.map(p=><li><span class="confidence-principle-icon"><NavIcon name={p.icon} /></span><div><h3>{p.title}</h3><p>{p.text}</p></div></li>)}</ul>
+        <a href="/methodology/" class="confidence-methodology"><NavIcon name="book" /><span>Read our sources & calculation assumptions</span></a>
+      </div>
+      <article class="confidence-project-card">
+        <figure class="confidence-photo"><picture><source type="image/webp" srcset="/images/stock/arborist-inspect-640.webp 640w, /images/stock/arborist-inspect-960.webp 960w" sizes="(min-width: 1024px) 38vw, (min-width: 768px) 45vw, 100vw" /><img src="/images/stock/arborist-inspect-960.jpg" width="960" height="640" alt="Tree worker wearing a yellow helmet and harness examining a tree canopy" loading="lazy" decoding="async" /></picture><figcaption>Every tree deserves a closer look.</figcaption></figure>
+        <div class="confidence-project-body"><p class="confidence-eyebrow">When a budget becomes a project</p><h3>A planning range is the start.<br />Your tree tells the rest.</h3><p>A professional can assess the actual tree, access and work involved, then agree a site-specific price with you.</p><a href="/contact-us/" class="confidence-project-button"><NavIcon name="project" />Discuss your project</a><p class="confidence-availability">Matching is active in the Fort Lauderdale area. Elsewhere we are adding professionals and cannot promise a response.</p></div>
+      </article>
+    </div>
+    <div class="confidence-next-step"><div><span class="confidence-next-icon"><NavIcon name="calculator" /></span><div><p>Still getting a feel for the project?</p><h3>Start with a budget. Take it from there.</h3></div></div><a href="/tree-removal-cost-calculator/">Calculate my removal cost<NavIcon name="calculator" /></a></div>
+    <p class="confidence-disclosure">SF Tree Removal provides planning tools and optional matching with independent professionals. We do not perform tree work, set contractor prices or issue permits.</p>
+  </div>
+</section>

@@ -4,15 +4,16 @@ import Footer from "../components/Footer.astro";
 import SeoHead from "../components/SeoHead.astro";
 import Tracking from "../components/Tracking.astro";
 import MobileCta from "../components/MobileCta.astro";
-import SeasonBanner from "../components/SeasonBanner.astro";
+
 import { Font } from "astro:assets";
 import "../styles/global.css";
+import "../styles/interior.css";
 
 // Everything except the content goes straight to SeoHead, which owns the meta
 // tags and the structured data.
 const {
-  title = "SF Tree Removal | Professional Tree Service South Florida",
-  description = "Free tree removal estimates in the Fort Lauderdale area, plus permit rules, costs and guides for South Florida.",
+  title = "South Florida Tree Removal Cost Calculator & Permit Checker",
+  description = "Plan your South Florida tree removal: calculate a budget, check local permit rules and optionally request a quote from an independent professional.",
   ...seo
 } = Astro.props;
 ---
@@ -41,13 +42,13 @@ const {
     <!-- ================= TRACKING ================= -->
     <Tracking />
 
-    <SeasonBanner />
+
 
     <!-- ================= HEADER ================= -->
     <Header />
 
     <!-- ================= MAIN CONTENT ================= -->
-    <main id="content" class="relative">
+    <main id="content" class:list={["relative", {"interior-page": !["/", "/tree-removal-cost-calculator/"].includes(Astro.url.pathname), "area-pages": Astro.url.pathname.startsWith("/areas/")}]}>
       <slot />
     </main>
 
@@ -57,6 +58,7 @@ const {
     <MobileCta />
 
     <script>
+      import "../scripts/project-context";
       import "../scripts/lead-forms";
       import "../scripts/enhance";
       import "../scripts/steps";

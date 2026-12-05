@@ -1,0 +1,51 @@
+---
+import NavIcon from './NavIcon.astro';
+import { places } from '../data/places';
+import { counties, jurisdictions } from '../data/permits';
+import '../styles/local-planning.css';
+const featured = ['fort-lauderdale', 'hollywood', 'pembroke-pines', 'miami', 'boca-raton', 'pompano-beach', 'west-palm-beach', 'davie'].map(id => places.find(p => p.id === id)!);
+---
+<section class="local-planning-section" aria-labelledby="local-planning-heading" data-no-reveal>
+  <div class="planning-wrap">
+    <div class="local-planning-layout">
+      <div class="local-story-visual">
+        <figure class="local-home-photo">
+          <picture><source type="image/webp" srcset="/images/stock/beach-palms-640.webp 640w, /images/stock/beach-palms-960.webp 960w" sizes="(min-width: 1024px) 45vw, (min-width: 768px) 50vw, 100vw" /><img src="/images/stock/beach-palms-960.jpg" width="960" height="640" alt="Palm trees beside coastal homes in warm evening light" loading="lazy" decoding="async" /></picture>
+          <figcaption><span class="local-photo-location"><NavIcon name="pin" />South Florida living</span><p>Your home.<br />Your trees.<br /><em>A little peace of mind.</em></p></figcaption>
+        </figure>
+        <figure class="local-work-photo"><picture><source type="image/webp" srcset="/images/stock/trunk-cutting-640.webp 640w, /images/stock/trunk-cutting-960.webp 960w" sizes="(min-width: 768px) 240px, 160px" /><img src="/images/stock/trunk-cutting-640.jpg" width="960" height="640" alt="Tree worker in a helmet and harness cutting a trunk with a chainsaw" loading="lazy" decoding="async" /></picture><figcaption>Good decisions start before the work.</figcaption></figure>
+      </div>
+      <div class="local-planning-content">
+        <p class="local-section-eyebrow">Rooted in South Florida</p>
+        <h2 id="local-planning-heading">A place worth caring for.<br /><em>A project worth planning.</em></h2>
+        <p class="local-section-lead">The shade over your patio. The palm beside your driveway. When it’s time for a change, start with a clear idea of the cost and the rules for your property.</p>
+        <div class="local-project-start">
+          <div class="local-project-heading"><span class="local-project-icon"><NavIcon name="calculator" /></span><div><h3>Start with your city.</h3><p>A removal budget. Your local permit guidance.</p></div></div>
+          <form action="/tree-removal-cost-calculator/" method="get" data-lead-ignore class="local-city-form">
+            <label for="local-project-city">Where is your tree?</label>
+            <div class="local-city-select"><NavIcon name="pin" /><select id="local-project-city" name="city" required><option value="" disabled selected>Choose your city</option>{Object.entries(counties).map(([id, name])=><optgroup label={name}>{places.filter(p=>p.county===id).map(p=><option value={p.name} data-guide={`/areas/${p.slug}/`} data-permit={jurisdictions.some(j=>j.id===p.id)?p.id:`other-${p.county}`}>{p.name}</option>)}</optgroup>)}</select><NavIcon name="chevron" /></div>
+            <button type="submit" class="local-calculate-button"><NavIcon name="calculator" />Calculate my removal cost</button>
+          </form>
+          <div class="local-project-links"><a href="/areas/" id="local-city-guide">Explore local guides</a><span aria-hidden="true"></span><a href="/permit-checker/" id="local-city-permit">Check permit rules first</a></div>
+          <p class="local-project-note"><NavIcon name="check" />Free result. No contact details needed.</p>
+        </div>
+        <p class="local-model-note">Your city connects you to local guidance. Cost estimates use regional assumptions; professional matching availability varies.</p>
+      </div>
+    </div>
+    <div class="local-guide-discovery">
+      <div class="local-guide-heading"><div><p class="local-section-eyebrow">A little closer to home</p><h3>Explore your local guide.</h3></div><a href="/areas/">View all 28 cities<NavIcon name="pin" /></a></div>
+      <nav class="local-featured-cities" aria-label="Popular South Florida city guides">{featured.map(p=><a href={`/areas/${p.slug}/`}><NavIcon name="pin" /><span>{p.name}</span></a>)}</nav>
+      <div class="local-county-links"><span>Planning tools & guidance for</span>{Object.entries(counties).map(([id,name])=><a href={`/areas/${id}-county-tree-removal/`}>{name}</a>)}</div>
+    </div>
+  </div>
+</section>
+<script>
+  const city = document.querySelector<HTMLSelectElement>('#local-project-city');
+  const guide = document.querySelector<HTMLAnchorElement>('#local-city-guide');
+  const permit = document.querySelector<HTMLAnchorElement>('#local-city-permit');
+  city?.addEventListener('change', () => {
+    const option = city.selectedOptions[0];
+    if (guide) { guide.href = option.dataset.guide || '/areas/'; guide.textContent = option.dataset.guide ? `${city.value} guide` : 'Explore local guides'; }
+    if (permit) permit.href = option.dataset.permit ? `/permit-checker/?j=${encodeURIComponent(option.dataset.permit)}` : '/permit-checker/';
+  });
+</script>

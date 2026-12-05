@@ -1,0 +1,97 @@
+---
+import { sizeBands } from '../lib/tree-cost';
+import { places } from '../data/places';
+import { jurisdictions } from '../data/permits';
+import ProjectRequestForm from './ProjectRequestForm.astro';
+import NavIcon from './NavIcon.astro';
+---
+<div class="cost-workspace" id="cost-calculator" data-no-reveal>
+  <form data-lead-ignore id="cost-form" class="cost-inputs">
+    <div class="calculator-form-heading"><span class="calculator-section-icon"><NavIcon name="calculator" /></span><div><span class="calculator-eyebrow">Your tree. Your starting budget.</span><h2>Tell us about the removal.</h2><p>Choose the closest match. Fields marked * are required.</p></div></div>
+    <fieldset class="calculator-fieldset"><legend><span>Tree & location</span></legend><p class="calculator-fieldset-note">Start with where the tree is and its approximate size.</p>
+      <div class="calculator-fields-grid">
+        <label class="calculator-field-wide"><span class="field-label">Project city *</span><select name="city" class="field-input" required><option value="">Choose your city</option>{places.map(p=><option value={p.name} data-permit={jurisdictions.some(j=>j.id===p.id)?p.id:`other-${p.county}`}>{p.name}</option>)}<option value="Other South Florida city">Other South Florida city</option></select></label>
+        <label><span class="field-label">Approximate tree height *</span><select name="size" required class="field-input"><option value="">Choose height</option>{Object.entries(sizeBands).map(([v,b])=><option value={v}>{b.label}</option>)}</select><span class="field-help">A rough estimate is enough to get started.</span></label>
+        <label><span class="field-label">Number of similar trees *</span><input name="count" type="number" min="1" max="10" step="1" inputmode="numeric" value="1" required class="field-input" /><span class="field-help">1–10 trees. Calculate different sizes separately.</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="calculator-fieldset"><legend><span>Access & surroundings</span></legend><p class="calculator-fieldset-note">How the crew reaches the tree can change the work involved.</p><div class="calculator-fields-grid">
+      <label><span class="field-label">Equipment access</span><select name="access" class="field-input"><option value="open">Open — easy truck access</option><option value="limited">Limited — side yard or gate</option><option value="tight">Tight — mostly manual handling</option></select></label>
+      <label><span class="field-label">What is nearby?</span><select name="proximity" class="field-input"><option value="clear">Clear space around the tree</option><option value="structure">House, pool, fence or structure</option><option value="power">Power lines / electrical equipment</option></select></label>
+    </div></fieldset>
+    <fieldset class="calculator-fieldset"><legend><span>Condition & cleanup</span></legend><p class="calculator-fieldset-note">Include the tree's condition and whether you want the stump ground.</p><div class="calculator-fields-grid">
+      <label><span class="field-label">Tree condition</span><select name="condition" class="field-input"><option value="standing">Standing, no known damage</option><option value="dead">Dead or deteriorating</option><option value="fallen">Fallen, clear of structures & lines</option><option value="emergency">Unstable / on a structure / urgent damage</option></select></label>
+      <label><span class="field-label">Stump grinding</span><select name="stump" class="field-input"><option value="no">Leave the stump</option><option value="yes">Add stump grinding allowance</option></select></label>
+    </div></fieldset>
+    <div class="calculator-submit-area"><button type="submit" class="calculator-primary-button"><NavIcon name="calculator" />See my removal budget</button><p><NavIcon name="check" />Free result. No name, email or phone needed.</p></div>
+    <noscript><p class="mt-4">Enable JavaScript to calculate your project. Typical base budgets: under 25 ft $300–$700; 25–50 ft $800–$2,000; 51–75 ft $1,500–$3,500; over 75 ft $2,500–$5,000+. See <a href="/methodology/" class="underline">assumptions</a> or <a href="/contact-us/" class="underline">request a quote</a>.</p></noscript>
+  </form>
+  <aside class="cost-output" aria-live="polite" aria-atomic="true">
+    <div id="cost-placeholder"><div class="calculator-preview-icon"><NavIcon name="calculator" /></div><span class="calculator-eyebrow">Your result appears here</span><h2>A clearer budget.<br />A better next step.</h2><p>See a planning range built around your tree and property, before sharing any contact details.</p><ul class="calculator-result-benefits"><li><NavIcon name="check" /><span>Removal & routine debris hauling</span></li><li><NavIcon name="check" /><span>Optional stump grinding allowance</span></li><li><NavIcon name="check" /><span>A breakdown of your assumptions</span></li></ul><div class="calculator-preview-next"><span>After your result</span><p>Check your local permit guidance or optionally discuss your tree with an independent professional.</p></div><a href="/methodology/" class="calculator-result-source">How we build the estimate<NavIcon name="book" /></a></div>
+    <div id="cost-result" hidden tabindex="-1">
+      <span class="calculator-result-badge"><NavIcon name="check" />Your planning estimate</span><h2 id="cost-city" class="mt-3 font-heading text-xl font-bold"></h2><p id="cost-range" class="cost-range"></p><p id="cost-result-note"></p>
+      <dl id="cost-breakdown" class="cost-breakdown"></dl><details class="calculator-assumptions"><summary>Your project details<NavIcon name="chevron" /></summary><p id="cost-assumptions"></p></details>
+      <p class="calculator-exclusions">Permit fees, arborist reports, replacement planting, utility work, crane work and restoration are excluded. Complex jobs can exceed this range.</p>
+      <div class="mt-6 flex flex-col gap-3"><a id="cost-request-link" href="#project-request" class="calculator-result-cta">Request a site-specific quote</a><a id="cost-permit-link" href="/permit-checker/" class="calculator-result-secondary">Check my permit rules</a></div>
+      <a href="/methodology/" class="calculator-result-source">Sources & calculation assumptions<NavIcon name="book" /></a>
+    </div>
+  </aside>
+</div>
+<section id="project-request" class="planning-request mt-10" hidden data-no-reveal>
+  <div class="calculator-request-intro"><span class="calculator-eyebrow">Optional next step</span><h2>From a budget<br />to your actual quote.</h2><p>Your result is yours to keep. If you want help finding an independent professional, share your details below.</p><details class="calculator-request-summary"><summary><span>Your project at a glance</span><NavIcon name="chevron" /></summary><p id="request-summary"></p></details><ul><li><NavIcon name="check" />Your project details are included</li><li><NavIcon name="check" />No obligation to hire</li><li><NavIcon name="check" />You agree the final price with the pro</li></ul></div>
+  <ProjectRequestForm source="cost-calculator" />
+</section>
+<script>
+  import { estimateTreeCost, sizeBands, type CostInput } from '../lib/tree-cost';
+  import { saveProjectContext, trackTool } from '../scripts/project-context';
+  const form = document.querySelector<HTMLFormElement>('#cost-form')!;
+  const $ = (id: string) => document.getElementById(id)!;
+  const money = (n: number) => new Intl.NumberFormat('en-US', {style:'currency',currency:'USD',maximumFractionDigits:0}).format(n);
+  const range = (l: number,h: number) => `${money(l)}–${money(h)}`;
+  const q = new URLSearchParams(location.search);
+  const city = form.elements.namedItem('city') as HTMLSelectElement;
+  const prefill = q.get('city');
+  if (prefill && [...city.options].some(o=>o.value===prefill)) city.value = prefill;
+  let calculated = false;
+  function invalidate() {
+    if (!calculated) return;
+    calculated=false;
+    saveProjectContext({estimate_range:'',project_summary:''});
+    $('cost-placeholder').hidden=false; $('cost-result').hidden=true; $('project-request').hidden=true;
+  }
+  form.addEventListener('input', invalidate);
+  form.addEventListener('change', invalidate);
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const values = new FormData(form);
+    const input: CostInput = {size:values.get('size') as CostInput['size'],access:values.get('access') as CostInput['access'],proximity:values.get('proximity') as CostInput['proximity'],condition:values.get('condition') as CostInput['condition'],count:Number(values.get('count')),stump:values.get('stump')==='yes'};
+    const result = estimateTreeCost(input);
+    const selectedText = (key:string) => (form.elements.namedItem(key) as HTMLSelectElement).selectedOptions[0].text;
+    const summary = `${input.count} tree(s), ${sizeBands[input.size].label}; ${selectedText('access')}; ${selectedText('proximity')}; ${selectedText('condition')}; stump grinding: ${input.stump?'included':'excluded'}.`;
+    const estimate = result.specialist ? 'Site assessment needed — no automated price' : range(result.low,result.high);
+    $('cost-city').textContent = `Tree removal in ${city.value}`;
+    $('cost-range').textContent=estimate;
+    $('cost-range').classList.toggle('specialist-range',result.specialist);
+    $('cost-result-note').textContent=result.specialist ? 'This project needs an on-site assessment. Keep away from unstable trees and power lines. Contact the utility for electrical hazards; call 911 for immediate danger. This website is not an emergency dispatch service.' : 'Estimated total for your selected trees, including routine debris hauling. A planning range, not a contractor quote.';
+    const breakdown = $('cost-breakdown');breakdown.replaceChildren();
+    if (!result.specialist) {
+      for (const [label,value] of [['Removal & routine hauling',range(result.removalLow,result.removalHigh)],['Stump grinding',input.stump?range(result.stumpLow,result.stumpHigh):'Not included']]) {
+        const row=document.createElement('div');const dt=document.createElement('dt');const dd=document.createElement('dd');dt.textContent=label;dd.textContent=value;row.append(dt,dd);breakdown.append(row);
+      }
+    }
+    $('cost-assumptions').textContent=summary;
+    $('request-summary').textContent=`${city.value} · ${estimate}. ${summary}`;
+    const target = new URL('/permit-checker/',location.origin);
+    const j = city.selectedOptions[0].dataset.permit;
+    if (j) target.searchParams.set('j',j);
+    // Preserve an already completed permit result when moving between tools.
+    if (q.get('city')===city.value) for (const key of ['p','t']) if(q.get(key)) target.searchParams.set(key,q.get(key)!);
+    ($('cost-permit-link') as HTMLAnchorElement).href=target.pathname+target.search;
+    saveProjectContext({city:city.value,project_summary:summary,estimate_range:estimate});
+    $('cost-placeholder').hidden=true; $('cost-result').hidden=false; $('project-request').hidden=false;
+    calculated=true;
+    trackTool('cost_calculator_complete',{city:city.value,assessment_required:result.specialist});
+    $('cost-result').focus({preventScroll:true});
+    $('cost-result').scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+</script>

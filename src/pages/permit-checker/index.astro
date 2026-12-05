@@ -1,4 +1,6 @@
 ---
+import "../../styles/permit-page.css";
+import NavIcon from "../../components/NavIcon.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHero from "../../components/PageHero.astro";
 import PermitChecker from "../../components/PermitChecker.astro";
@@ -58,82 +60,14 @@ const appSchema = {
   provider: { "@id": `${business.url}/#business` },
 };
 ---
-
-<BaseLayout
-  title="Tree Removal Permit Checker | South Florida Cities"
-  description="Free tool: choose your city and tree type to see what South Florida cities say about tree removal permits, with links to the official source."
->
-  <script type="application/ld+json" set:html={JSON.stringify(appSchema)} />
-
-  <PageHero
-    badge="FREE TOOL"
-    title="Do I Need a Permit to Remove a Tree?"
-    lead="Choose your city, property and tree. See what that place says, with a link to the official source."
-    actions={false}
-    image="climber-rope"
-  />
-
-  <section class="py-section">
-    <div class="mx-auto max-w-4xl px-4 sm:px-6">
-      <PermitChecker />
-    </div>
-  </section>
-
-  <SplitSection
-    topper="How it works"
-    title="What This Tool Does, and What It Does Not"
-    image="arborist-inspect"
-    tone="tint"
-    html={`<p>The tool reads the rules published by each place, pairs them with the state hazard-tree exemption and shows the result with a link to the source. Every entry shows how reliable the source is, and where we could not confirm a city's own rules we say so instead of guessing.</p><p>It does not know your exact property, zoning, historic status or HOA rules, and cities update their codes. Treat the answer as a starting point, then confirm with your city or county before you cut.</p>`}
-  />
-
-  <section class="py-section">
-    <div class="mx-auto max-w-site px-4 sm:px-6">
-      <SectionHeading topper="City by city" title="What Each Place Says" description="The same information as the tool, for every place we cover. Open a place for the details and the source." />
-      {
-        countyIds.map((c) => (
-          <div class="mb-12 last:mb-0">
-            <h3 class="mb-5 font-heading text-2xl font-extrabold text-secondary-900">{counties[c]}</h3>
-            <div class="space-y-3">
-              {jurisdictions.filter((j) => j.county === c).map((j) => (
-                <details class="group card-static p-5" id={j.id}>
-                  <summary class="flex cursor-pointer list-none items-start justify-between gap-4 [&::-webkit-details-marker]:hidden">
-                    <div>
-                      <h4 class="font-heading text-lg font-semibold text-secondary-900">Do I need a permit to remove a tree in {j.name.split(" (")[0]}?</h4>
-                      <p class="mt-1 text-sm text-secondary-600">{j.headline}</p>
-                    </div>
-                    <span class:list={["mt-1 shrink-0 rounded-full px-3 py-1 text-xs font-bold", statusClass[j.status]]}>{statusLabel[j.status]}</span>
-                  </summary>
-                  <div class="mt-4 space-y-3 border-t border-secondary-100 pt-4 text-secondary-700">
-                    <p>{j.summary}</p>
-                    {j.palms && <p><strong>Palms:</strong> {j.palms}</p>}
-                    {j.dead && <p><strong>Dead trees:</strong> {j.dead}</p>}
-                    {j.invasive && <p><strong>Invasive species:</strong> {j.invasive}</p>}
-                    {j.publicTrees && <p><strong>Public trees:</strong> {j.publicTrees}</p>}
-                    <p class="text-sm text-secondary-500">
-                      Source: <a class="font-semibold text-primary-700 underline" href={j.source.url} target="_blank" rel="noopener noreferrer">{j.source.label}</a>
-                      {j.phone && <> · Phone: {j.phone}</>}
-                      {" · "}Confidence: {j.confidence === "official" ? "official page" : j.confidence === "partial" ? "official page, partly dated or unclear" : "not confirmed, ask the city"}
-                    </p>
-                    <p class="flex flex-wrap gap-3 pt-1">
-                      <a href={`/permit-checker/?j=${j.id}`} class="text-sm font-semibold text-primary-700 underline">Check a specific tree here</a>
-                      {j.page && <a href={j.page} class="text-sm font-semibold text-primary-700 underline">{j.name.split(" (")[0]} tree removal page</a>}
-                    </p>
-                  </div>
-                </details>
-              ))}
-            </div>
-          </div>
-        ))
-      }
-    </div>
-  </section>
-
-  <Faq faqs={faqs} />
-
-  <section class="py-10">
-    <div class="mx-auto max-w-3xl px-4 sm:px-6"><Disclosure variant="card" /></div>
-  </section>
-
-  <CtaBand title="Know What You Need? Get an Estimate" text="Tell us about the tree. We connect you with an independent professional for a free estimate who can tell you what is usually required for your address." />
+<BaseLayout title="Tree Removal Permit Checker | South Florida Cities" description="Free tool: choose your city and tree type to see what South Florida cities say about tree removal permits, with links to the official source.">
+<div class="permit-page">
+<script type="application/ld+json" set:html={JSON.stringify(appSchema)} />
+<PageHero badge="Free permit guidance · South Florida" title="Before you cut, know what to check." lead="Choose your city, property and tree. Get a useful starting point, follow the official source, then plan your removal budget. No account or contact details needed." image="arborist-inspect" actions={false} />
+<section class="planning-wrap permit-tool-section" aria-label="Permit checker"><div class="permit-tool-layout"><PermitChecker /><aside class="permit-side-panel"><span class="editorial-icon"><NavIcon name="permit" /></span><p class="editorial-eyebrow">Your property. Your local rules.</p><h2>Clarity before<br />the work begins.</h2><p>Three choices help you find the relevant guidance. You can go back and change an answer at any time.</p><ul><li><NavIcon name="pin" /><div><strong>Your location</strong><span>City rules can differ from county rules.</span></div></li><li><NavIcon name="project" /><div><strong>Your property</strong><span>Homes, common areas and commercial sites may be treated differently.</span></div></li><li><NavIcon name="permit" /><div><strong>Your tree</strong><span>Condition, species and location affect what to check.</span></div></li></ul><div class="permit-side-note"><strong>Guidance, not a permit approval.</strong><p>Confirm requirements with your authority and check HOA rules before arranging work.</p></div><a href="/methodology/">Sources & methodology<NavIcon name="book" /></a></aside></div></section>
+<SplitSection topper="Understand your result" title="A starting point you can check." image="climber-rope" tone="tint" html={`<p>The checker brings together published city and county guidance with the state hazard-tree exemption. Results include a source link and show when information is incomplete or not confirmed.</p><p>Your exact property, zoning, historic status and HOA rules still matter. Follow the source and confirm with the authority for your address before cutting.</p><p>Once you understand the rules, use the <a href="/tree-removal-cost-calculator/">free cost calculator</a> to build a planning budget.</p>`} />
+<section class="planning-wrap permit-directory-section" aria-labelledby="permit-directory-heading"><div class="permit-directory-intro"><div><p class="editorial-eyebrow">Prefer to browse?</p><h2 id="permit-directory-heading">Local guidance,<br />county by county.</h2></div><p>The same source information used by the checker. Open a county, then a location to read the details.</p></div><noscript><p class="permit-noscript">JavaScript is needed for the interactive checker. All location guidance and source links are available below.</p></noscript><div class="permit-county-grid">{countyIds.map(c=><details class="permit-county-directory"><summary><span><NavIcon name="pin" /><strong>{counties[c]}</strong></span><span>{jurisdictions.filter(j=>j.county===c).length} locations<NavIcon name="chevron" /></span></summary><div>{jurisdictions.filter(j=>j.county===c).map(j=><details class="permit-directory-item" id={j.id}><summary><span><strong>{j.name.split(' (')[0]}</strong><span class:list={['permit-status',`permit-status-${j.status}`]}>{statusLabel[j.status]}</span></span><NavIcon name="chevron" /></summary><div class="prose-sf"><p><strong>{j.headline}</strong></p><p>{j.summary}</p>{j.palms&&<p><strong>Palms:</strong> {j.palms}</p>}{j.dead&&<p><strong>Dead trees:</strong> {j.dead}</p>}{j.invasive&&<p><strong>Invasive species:</strong> {j.invasive}</p>}{j.publicTrees&&<p><strong>Public trees:</strong> {j.publicTrees}</p>}<p><a href={j.source.url} target="_blank" rel="noopener noreferrer">{j.source.label}</a>{j.phone&&<span> · {j.phone}</span>}</p><p class="permit-directory-confidence">Source status: {j.confidence==='official'?'official page':j.confidence==='partial'?'official page, partly dated or unclear':'not confirmed — ask the city'}</p><a class="editorial-text-link" href={`/permit-checker/?j=${j.id}#permit-tool`}>Check a specific property & tree</a></div></details>)}</div></details>)}</div></section>
+<Faq faqs={faqs} />
+<CtaBand />
+</div>
 </BaseLayout>

@@ -1,0 +1,44 @@
+---
+import NavIcon from './NavIcon.astro';
+import '../styles/planning-process.css';
+const steps = [
+  {
+    label: 'Understand the budget', icon: 'calculator' as const, tag: 'Free planning tool',
+    title: 'Know what to budget.',
+    text: 'Tell us about the tree and the site. See a broad removal range, with the assumptions and exclusions explained.',
+    facts: [{ label: 'Based on', value: 'Height, access & tree condition' }, { label: 'You get', value: 'A range for planning, not a quote' }],
+    href: '/tree-removal-cost-calculator/', action: 'Calculate removal cost', optional: false,
+  },
+  {
+    label: 'Check the local rules', icon: 'permit' as const, tag: 'Free planning tool',
+    title: 'Find the permit guidance.',
+    text: 'Choose your city, property and tree. Understand what may apply, then confirm the requirements with the official source.',
+    facts: [{ label: 'Based on', value: 'Your city, property & tree' }, { label: 'You get', value: 'Local guidance & source links' }],
+    href: '/permit-checker/', action: 'Check my permit rules', optional: false,
+  },
+  {
+    label: 'Decide on your next step', icon: 'project' as const, tag: 'Only when you’re ready',
+    title: 'Make it a real project.',
+    text: 'Want a site-specific quote? Share your project for matching with an independent professional, where available.',
+    facts: [{ label: 'Your choice', value: 'Share your details when ready' }, { label: 'Your agreement', value: 'Price & scope set with the pro' }],
+    href: '/contact-us/', action: 'Discuss your project', optional: true,
+  },
+];
+---
+<section class="process-section" aria-labelledby="process-heading" data-no-reveal>
+  <div class="planning-wrap">
+    <div class="process-intro">
+      <div><p class="process-eyebrow">A little clarity goes a long way</p><h2 id="process-heading">From a question<br />to a confident next step.</h2></div>
+      <p>Understand the likely cost and the local rules before you commit. Use either tool first. Ask for a professional quote when it makes sense for you.</p>
+    </div>
+    <ol class="process-grid">
+      {steps.map(step => <li class:list={['process-card', { 'process-card-optional': step.optional }]}>
+        <div class="process-card-top"><span class="process-icon"><NavIcon name={step.icon} /></span><span class="process-tag">{step.tag}</span></div>
+        <div class="process-card-content"><p class="process-label">{step.label}</p><h3>{step.title}</h3><p class="process-description">{step.text}</p></div>
+        <dl class="process-facts">{step.facts.map(f=><div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
+        <a href={step.href} class="process-link">{step.action}<NavIcon name={step.optional ? 'project' : step.icon} /></a>
+      </li>)}
+    </ol>
+    <div class="process-footnote"><span class="process-footnote-icon"><NavIcon name="check" /></span><p><strong>You stay in control.</strong> Tool results are free, and sending a project request is optional. Matching availability varies by city.</p><a href="/how-it-works/">How the service works</a></div>
+  </div>
+</section>

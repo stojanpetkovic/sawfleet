@@ -6,7 +6,7 @@ export const business = {
   name: 'SF Tree Removal',
   url: 'https://sftreeremoval.com',
   description:
-    'Free estimates for tree removal, emergency storm cleanup, trimming and stump grinding, active in the Fort Lauderdale area with permit rules, costs and guides for Miami-Dade, Broward and Palm Beach County. SF Tree Removal is an online service that connects property owners with independent tree care professionals.',
+    'Free tree removal cost estimates and permit guidance for South Florida homeowners, with optional project matching to independent professionals where available.',
   /** The one-line explanation of the business model, shown wherever a visitor might assume we do the work. */
   disclosure:
     'SF Tree Removal is an online service that connects South Florida property owners with independent local tree care professionals. We are active in the Fort Lauderdale area and adding professionals in other areas, so outside it we try to match requests but cannot promise a response. We do not perform the work ourselves: the professional you choose agrees the scope, price and schedule with you directly.',

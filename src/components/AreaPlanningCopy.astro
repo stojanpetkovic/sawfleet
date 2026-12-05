@@ -1,0 +1,32 @@
+---
+interface Props {
+  place: string;
+  county?: string;
+  isCounty?: boolean;
+  trees?: { name: string; note: string }[];
+  nearby?: { name: string; href?: string }[];
+}
+const { place, county, isCounty = false, trees = [], nearby = [] } = Astro.props;
+const calculator = `/tree-removal-cost-calculator/${isCounty ? '' : `?city=${encodeURIComponent(place)}`}`;
+const hasPalms = trees.some(t => /palm/i.test(t.name));
+const linkedPlaces = nearby.filter(p => p.href).slice(0, 4);
+---
+<section class="planning-wrap area-planning-copy" aria-label={`Planning tree removal in ${place}`}>
+  <div class="prose-sf area-copy">
+    <h2>Planning tree removal in {place}: from a budget to a written quote</h2>
+    <p>Before requesting tree removal in {place}, define the job you want priced. Removing the trunk and branches, hauling the debris, grinding the stump and restoring the ground are different parts of a project. A useful estimate makes those boundaries clear, so you can compare the same work between professionals rather than comparing two totals that include different things.</p>
+    <p>Use the <a href={calculator}>{place} tree removal cost calculator</a> to build a starting budget from the tree's height, condition, access and surroundings. Review the <a href="/methodology/">calculation assumptions and exclusions</a>, then ask a professional to confirm the scope and quote for the actual property when you are ready to arrange the work.</p>
+    <h3>What to include when asking about tree removal costs</h3>
+    <p>Describe whether the tree is standing or fallen, roughly how tall it is, and what lies beneath its canopy. Mention a roof, pool enclosure, driveway, fence or overhead lines, as well as gates and narrow access routes. Include whether equipment can reach the tree and where debris would need to be carried. If the trees are different sizes, calculate each group separately rather than treating every tree as the same job.</p>
+    <ul>
+      <li><strong>Removal scope:</strong> identify the trees and whether the quote covers the trunk, branches and routine cleanup.</li>
+      <li><strong>Debris and hauling:</strong> ask what will be removed from the property and what, if anything, will remain.</li>
+      <li><strong>Stump and roots:</strong> confirm whether stump grinding is included, the intended grinding depth and how chips or the remaining hole will be handled.</li>
+      <li><strong>Additional work:</strong> ask about crane access, reports, permits, replacement planting and restoration, which are excluded from the calculator's range.</li>
+    </ul>
+    {trees.length > 0 && <><h3>{hasPalms ? `Palm trees and larger shade trees in ${place}` : `Tree type and condition matter in ${place}`}</h3><p>This local guide covers trees such as {trees.slice(0,3).map((t,i)=><>{i ? i===Math.min(trees.length,3)-1 ? ' and ' : ', ' : ''}{t.name.toLowerCase()}</>)}. Tell the professional the species if you know it, but also describe the trunk, canopy and surroundings. Two trees of similar height can involve different amounts of material and different methods of dismantling. Our calculator does not separately price species, trunk diameter or canopy weight, so these details still matter when the job is reviewed.</p></>}
+    <h3>Compare the written scope before choosing a professional</h3>
+    <p>Ask how the professional plans to reach and dismantle the tree, protect nearby structures and leave the site afterward. Request current proof of insurance and any qualifications relevant to the work. Confirm who will check the requirements for your address and whether any paperwork or fees are included in the written quote. Our <a href="/tree-care-guides/tree-removal-cost-south-florida/">South Florida tree removal cost guide</a> explains the main cost factors, and the <a href="/permit-checker/">permit checker</a> helps you find the local guidance to confirm before cutting.</p>
+    {isCounty && linkedPlaces.length > 0 ? <p>For a more specific starting point within {place}, open the local guides for {linkedPlaces.map((p,i)=><>{i ? i===linkedPlaces.length-1 ? ' or ' : ', ' : ''}<a href={p.href}>{p.name}</a></>)}. Choose the authority that applies to the actual property address; a county guide is not a substitute for checking the relevant municipality.</p> : county && <p>Planning another property nearby? Compare this page with {linkedPlaces.length ? <>{linkedPlaces.map((p,i)=><>{i ? i===linkedPlaces.length-1 ? ' or ' : ', ' : ''}<a href={p.href}>{p.name}</a></>)} and the other local guides in {county}</> : <>the other local guides in {county}</>}. The budget factors may be similar, but the authority and requirements for each address still need to be checked separately.</p>}
+  </div>
+</section>

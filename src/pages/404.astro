@@ -3,8 +3,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
 
 const links = [
-  { href: "/tree-removal/", text: "Tree Removal" },
-  { href: "/emergency-tree-removal/", text: "Emergency Tree Removal" },
+  { href: "/tree-removal-cost-calculator/", text: "Cost Calculator" },
+  { href: "/permit-checker/", text: "Permit Checker" },
   { href: "/areas/", text: "Service Areas" },
   { href: "/tree-care-guides/", text: "Tree Care Guides" },
   { href: "/faq/", text: "FAQ" },
@@ -30,7 +30,7 @@ const links = [
           links.map((l) => (
             <li>
               <a href={l.href} class="block rounded-xl bg-white px-4 sm:px-6 py-5 font-bold text-text transition hover:shadow-lg hover:text-primary-900">
-                {l.text} ↗
+                {l.text}
               </a>
             </li>
           ))

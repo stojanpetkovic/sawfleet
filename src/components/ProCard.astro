@@ -34,8 +34,8 @@ const { pro, featured = false } = Astro.props;
     </ul>
 
     <div class="mt-6 flex flex-wrap items-center gap-3">
-      <a href={`/find-a-pro/${pro.slug}/#request`} class="btn btn-accent" data-track={`${pro.slug}_request_click`}>Request a quote</a>
-      <a href={`/find-a-pro/${pro.slug}/`} class="btn btn-outline" data-track={`${pro.slug}_profile_click`}>View profile</a>
+      <a href={`/contact-us/${pro.slug}/#request`} class="btn btn-accent" data-track={`${pro.slug}_request_click`}>Request a quote</a>
+      <a href={`/contact-us/${pro.slug}/`} class="btn btn-outline" data-track={`${pro.slug}_profile_click`}>View profile</a>
       {pro.phone && pro.phoneHref && <a href={pro.phoneHref} class="btn btn-outline" data-track={`${pro.slug}_call_click`}>Call {pro.phone}</a>}
       <a href={pro.website} class="text-sm font-semibold text-primary-700 underline" data-track={`${pro.slug}_website_click`} target="_blank" rel="sponsored nofollow noopener noreferrer">Visit website ↗</a>
     </div>

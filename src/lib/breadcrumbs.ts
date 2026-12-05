@@ -8,7 +8,7 @@ export interface Crumb {
 /** Display names for every section of the site, keyed by path. */
 const names: Record<string, string> = {
   '/about-us/': 'About Us',
-  '/areas/': 'Service Areas',
+  '/areas/': 'Local Planning Guides',
   '/areas/miami-tree-removal/': 'Miami',
   '/areas/fort-lauderdale-tree-removal/': 'Fort Lauderdale',
   '/areas/hollywood-tree-service/': 'Hollywood',
@@ -50,6 +50,8 @@ const names: Record<string, string> = {
   '/find-a-pro/tree-jaws/': 'Tree Jaws',
   '/find-a-pro/fort-lauderdale/': 'Fort Lauderdale',
   '/for-pros/': 'For Pros',
+  '/tree-removal-cost-calculator/': 'Cost Calculator',
+  '/methodology/': 'Sources & Methodology',
   '/permit-checker/': 'Permit Checker',
   '/how-it-works/': 'How It Works',
   '/free-tree-removal/': 'Free Tree Removal',

@@ -60,15 +60,15 @@ const treeTypes = [
     </ol>
   </div>
 
-  <form id="permit-form" novalidate onsubmit="return false">
+  <form data-lead-ignore id="permit-form" novalidate onsubmit="return false">
     <!-- Step 1: where -->
     <section data-panel="1" aria-labelledby="pc-h1">
-      <h2 id="pc-h1" class="font-heading text-2xl font-extrabold text-secondary-900">Where is the tree?</h2>
+      <h2 id="pc-h1" tabindex="-1" class="font-heading text-2xl font-extrabold text-secondary-900">Where is the tree?</h2>
       <p class="mt-1 text-secondary-600">Choose your county, then your city. Not listed? Pick “Other city”.</p>
       <div class="mt-5 flex flex-wrap gap-2" role="tablist" aria-label="County">
         {
           countyIds.map((c, i) => (
-            <button type="button" role="tab" data-county-tab={c} aria-selected={i === 0 ? "true" : "false"} class="rounded-full border border-secondary-300 bg-white px-4 py-2 text-sm font-semibold text-secondary-800 transition aria-selected:border-primary-600 aria-selected:bg-primary-600 aria-selected:text-white">
+            <button type="button" role="tab" id={`pc-tab-${c}`} aria-controls={`pc-county-${c}`} tabindex={i===0?0:-1} data-county-tab={c} aria-selected={i === 0 ? "true" : "false"} class="rounded-full border border-secondary-300 bg-white px-4 py-2 text-sm font-semibold text-secondary-800 transition aria-selected:border-primary-600 aria-selected:bg-primary-600 aria-selected:text-white">
               {counties[c]}
             </button>
           ))
@@ -76,7 +76,7 @@ const treeTypes = [
       </div>
       {
         countyIds.map((c, i) => (
-          <div data-county-panel={c} hidden={i !== 0} class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div role="tabpanel" id={`pc-county-${c}`} aria-labelledby={`pc-tab-${c}`} data-county-panel={c} hidden={i !== 0} class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {jurisdictions.filter((j) => j.county === c).map((j) => <Tile name="place" value={j.id} label={j.name.split(" (")[0]} description={j.id.endsWith("-county") ? "Unincorporated areas and cities without their own rules" : ""} />)}
             <Tile name="place" value={`other-${c}`} label="Other city" description={`Another city in ${counties[c]}`} />
           </div>
@@ -86,7 +86,7 @@ const treeTypes = [
 
     <!-- Step 2: property -->
     <section data-panel="2" hidden aria-labelledby="pc-h2">
-      <h2 id="pc-h2" class="font-heading text-2xl font-extrabold text-secondary-900">What kind of property is it?</h2>
+      <h2 id="pc-h2" tabindex="-1" class="font-heading text-2xl font-extrabold text-secondary-900">What kind of property is it?</h2>
       <p class="mt-1 text-secondary-600">The state hazard-tree exemption covers detached single-family homes only.</p>
       <div class="mt-5 grid gap-3 sm:grid-cols-2">
         {properties.map((p) => <Tile name="property" value={p.v} label={p.l} description={p.d} icon={p.i} />)}
@@ -95,7 +95,7 @@ const treeTypes = [
 
     <!-- Step 3: tree -->
     <section data-panel="3" hidden aria-labelledby="pc-h3">
-      <h2 id="pc-h3" class="font-heading text-2xl font-extrabold text-secondary-900">What kind of tree?</h2>
+      <h2 id="pc-h3" tabindex="-1" class="font-heading text-2xl font-extrabold text-secondary-900">What kind of tree?</h2>
       <p class="mt-1 text-secondary-600">Pick the closest match.</p>
       <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {treeTypes.map((t) => <Tile name="tree" value={t.v} label={t.l} description={t.d} icon={t.i} />)}
@@ -103,7 +103,8 @@ const treeTypes = [
     </section>
 
     <div class="mt-6 flex items-center justify-between border-t border-secondary-100 pt-5">
-      <button type="button" id="pc-back" class="btn btn-outline !px-5 invisible">← Back</button>
+      <button type="button" id="pc-back" class="btn btn-outline !px-5 invisible">Back</button>
+      <button type="button" id="pc-next" class="btn btn-primary" disabled>Continue to property</button>
       <button type="button" id="pc-reset" class="text-sm font-semibold text-secondary-500 underline underline-offset-2 hover:text-secondary-800">Start over</button>
     </div>
   </form>
@@ -115,6 +116,7 @@ const treeTypes = [
 <script type="application/json" id="permit-data" set:html={JSON.stringify(payload)} />
 
 <script>
+  import { saveProjectContext, trackTool } from "../scripts/project-context";
   type Status = "permit" | "size" | "exempt" | "ask";
   interface J {
     id: string; name: string; county: string; page?: string; status: Status; headline: string; summary: string;
@@ -133,6 +135,7 @@ const treeTypes = [
   const form = $("#permit-form") as HTMLFormElement;
   const out = $("#permit-result");
   const fill = $("#pc-fill");
+  const nextBtn = $("#pc-next") as HTMLButtonElement;
   const backBtn = $("#pc-back") as HTMLButtonElement;
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 
@@ -190,7 +193,7 @@ const treeTypes = [
     } else if (state.tree === "hazard") {
       level = "green";
       title = "The state exemption may apply";
-      short = "With a signed arborist report, no permit, fee or replacement tree can be required.";
+      short = "A qualifying signed on-site assessment must document the unacceptable risk before work starts.";
       reasons.push(data.state.text);
       reasons.push("Some cities still ask to see the report, so keep it with your records.");
       if (j?.dead) reasons.push(j.dead);
@@ -200,12 +203,12 @@ const treeTypes = [
       title = level === "green" ? "A dead tree is often exempt" : "Dead trees are often simpler, but confirm";
       short = "Many places treat a dead tree more simply than a healthy one.";
       reasons.push(j?.dead ?? "Many cities treat a dead tree more simply than a healthy one, but some still want a photo, an inspection or an arborist report, and may require replacement.");
-      reasons.push("A written arborist report that the tree is dead or hazardous is the safest proof, and can bring the state exemption into play.");
+      reasons.push("A dead tree is not automatically exempt under state law. The state exemption requires a qualifying signed on-site assessment of unacceptable risk; keep that documentation before work starts.");
       next.push("Photograph the tree and get an arborist report if you can.");
     } else if (state.tree === "invasive") {
-      level = "green";
+      level = "amber";
       title = "Invasive species are often exempt";
-      short = "Only species on the local list qualify, so confirm yours is on it.";
+      short = "A local listed-species exemption must be confirmed before removal.";
       reasons.push(j?.invasive ?? "Many cities and counties exempt listed invasive species such as Australian pine, Brazilian pepper and melaleuca. The exemption applies only to species on the local list.");
       next.push("Confirm the species with the city or county before cutting.");
     } else if (state.tree === "palm") {
@@ -247,9 +250,12 @@ const treeTypes = [
     const src = r.j?.source ?? r.other?.source;
     const summary = r.j?.summary ?? r.other?.summary ?? "";
     const q = new URLSearchParams({ j: state.place, p: state.property, t: state.tree });
-    const isFll = r.j?.id === "fort-lauderdale";
+    const cityName = r.name.split(" (")[0];
+    const costQuery = new URLSearchParams({ city: cityName, j: state.place, p: state.property, t: state.tree });
+    saveProjectContext({city: cityName, permit_summary: `${r.title}. ${labels.property[state.property]}; ${labels.tree[state.tree]}. ${src?.url || ""}`});
+    trackTool('permit_checker_complete', {city: cityName, result: r.level});
     out.innerHTML = `
-      <div class="overflow-hidden rounded-3xl border-2 ${s.ring} bg-white shadow-xl">
+      <div data-permit-level="${r.level}" class="overflow-hidden rounded-3xl border-2 ${s.ring} bg-white shadow-xl">
         <div class="flex items-center gap-4 bg-gradient-to-r ${s.band} px-6 py-5 text-white">
           <span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-white/20"><svg class="size-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="${s.icon}"/></svg></span>
           <div><p class="text-xs font-bold uppercase tracking-wider text-white/85">${s.chip}</p><h3 class="font-heading text-xl font-extrabold leading-tight sm:text-2xl">${esc(r.title)}</h3></div>
@@ -257,10 +263,12 @@ const treeTypes = [
         <div class="grid gap-6 p-6 sm:p-8 lg:grid-cols-[1.2fr_1fr]">
           <div>
             <p class="text-lg font-semibold text-secondary-900">${esc(r.short)}</p>
+            <div class="permit-result-primary-actions"><a href="/tree-removal-cost-calculator/?${costQuery}" class="btn btn-accent">Calculate removal cost</a><a href="/contact-us/" class="btn btn-outline">Discuss this project</a></div>
+            <details class="permit-result-explanation"><summary>Why this result & what to do next<svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
             <h4 class="mt-5 font-heading text-sm font-bold uppercase tracking-wider text-secondary-500">Why</h4>
             <ul class="mt-2 space-y-2 text-secondary-700">${r.reasons.map((p) => `<li class="flex gap-2"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-primary-600"></span><span>${esc(p)}</span></li>`).join("")}</ul>
             <h4 class="mt-6 font-heading text-sm font-bold uppercase tracking-wider text-secondary-500">Next steps</h4>
-            <ol class="mt-2 space-y-2">${r.next.map((p, i) => `<li class="flex gap-3"><span class="grid size-6 shrink-0 place-items-center rounded-full bg-primary-100 text-xs font-bold text-primary-800">${i + 1}</span><span class="text-secondary-700">${esc(p)}</span></li>`).join("")}</ol>
+            <ol class="mt-2 space-y-2">${r.next.map((p, i) => `<li class="flex gap-3"><span class="grid size-6 shrink-0 place-items-center rounded-full bg-primary-100 text-xs font-bold text-primary-800">${i + 1}</span><span class="text-secondary-700">${esc(p)}</span></li>`).join("")}</ol></details>
           </div>
           <aside class="rounded-2xl ${s.soft} p-5 text-sm leading-relaxed text-secondary-700">
             <p class="font-heading text-base font-bold text-secondary-900">What ${esc(r.name)} says</p>
@@ -272,9 +280,8 @@ const treeTypes = [
           </aside>
         </div>
         <div class="flex flex-wrap items-center gap-3 border-t border-secondary-100 bg-secondary-50 px-6 py-4 sm:px-8">
-          <a href="/contact-us/" class="btn btn-accent">Get a free estimate</a>
           <a href="/certified-arborist/" class="btn btn-outline">Arborist assessment</a>
-          ${isFll ? `<a href="/find-a-pro/fort-lauderdale/" class="btn btn-outline">Tree service in Fort Lauderdale</a>` : r.j?.page ? `<a href="${r.j.page}" class="btn btn-outline">${esc(r.name)} tree page</a>` : ""}
+
           <button type="button" id="pc-copy" class="ml-auto text-sm font-semibold text-primary-700 underline underline-offset-2">Copy link to this result</button>
         </div>
       </div>`;
@@ -286,6 +293,8 @@ const treeTypes = [
   }
 
   function setStep(n: number, scroll = false) {
+    if (n > 1 && !state.place) n = 1;
+    if (n > 2 && !state.property) n = 2;
     state.step = n;
     form.querySelectorAll<HTMLElement>("[data-panel]").forEach((p) => (p.hidden = Number(p.dataset.panel) !== n));
     const done = [state.place, state.property, state.tree];
@@ -305,7 +314,17 @@ const treeTypes = [
     document.querySelectorAll<HTMLElement>("[data-answer]").forEach((a, i) => (a.textContent = answers[i]));
     fill.style.width = `${Math.min(100, ((done.filter(Boolean).length || 0) / 2) * 100)}%`;
     backBtn.classList.toggle("invisible", n === 1);
-    if (scroll) $("#permit-tool").scrollIntoView({ behavior: "smooth", block: "start" });
+    nextBtn.hidden = n === 3;
+    nextBtn.disabled = n === 1 ? !state.place : !state.property;
+    nextBtn.textContent = n === 1 ? 'Continue to property' : 'Continue to tree';
+    document.querySelectorAll<HTMLElement>('[data-goto]').forEach((button, index) => {
+      if(index + 1 === n) button.setAttribute('aria-current', 'step');
+      else button.removeAttribute('aria-current');
+    });
+    if (scroll) {
+      $("#permit-tool").scrollIntoView({ behavior: "smooth", block: "start" });
+      form.querySelector<HTMLElement>(`[data-panel="${n}"] h2`)?.focus({preventScroll:true});
+    }
   }
 
   function update(advance: boolean) {
@@ -323,15 +342,17 @@ const treeTypes = [
 
   form.addEventListener("change", (e) => {
     const t = e.target as HTMLInputElement;
-    if (t.name === "place") { state.place = t.value; if (!state.property) state.step = 2; }
-    else if (t.name === "property") { state.property = t.value; if (!state.tree) state.step = 3; }
+    if (t.name === "place") { state.place = t.value;  }
+    else if (t.name === "property") { state.property = t.value;  }
     else if (t.name === "tree") { state.tree = t.value; }
-    update(true);
+    update(t.name === "tree");
   });
 
   document.querySelectorAll<HTMLElement>("[data-goto]").forEach((b) => b.addEventListener("click", () => setStep(Number(b.dataset.goto), true)));
+  nextBtn.addEventListener("click", () => { if(!nextBtn.disabled) setStep(Math.min(3,state.step+1),true); });
   backBtn.addEventListener("click", () => setStep(Math.max(1, state.step - 1)));
   $("#pc-reset").addEventListener("click", () => {
+    saveProjectContext({permit_summary: ""});
     form.reset();
     Object.assign(state, { place: "", property: "", tree: "", step: 1 });
     out.innerHTML = "";
@@ -341,10 +362,28 @@ const treeTypes = [
 
   document.querySelectorAll<HTMLButtonElement>("[data-county-tab]").forEach((tab) =>
     tab.addEventListener("click", () => {
-      document.querySelectorAll<HTMLButtonElement>("[data-county-tab]").forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
+      document.querySelectorAll<HTMLButtonElement>("[data-county-tab]").forEach((t) => {
+        t.setAttribute("aria-selected", String(t === tab));
+        t.tabIndex = t === tab ? 0 : -1;
+      });
+      if(state.place && find(state.place).county !== tab.dataset.countyTab) {
+        state.place = '';
+        form.querySelectorAll<HTMLInputElement>('input[name="place"]').forEach(input=>{ input.checked=false; });
+        saveProjectContext({permit_summary:''});
+        out.innerHTML='';
+        setStep(1);
+      }
       document.querySelectorAll<HTMLElement>("[data-county-panel]").forEach((p) => (p.hidden = p.dataset.countyPanel !== tab.dataset.countyTab));
     }),
   );
+
+  const countyTabs = [...document.querySelectorAll<HTMLButtonElement>('[data-county-tab]')];
+  countyTabs.forEach((tab,index)=>tab.addEventListener('keydown', event=>{
+    if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+    event.preventDefault();
+    const next = event.key === 'Home' ? 0 : event.key === 'End' ? countyTabs.length-1 : (index + (event.key === 'ArrowRight' ? 1 : -1) + countyTabs.length) % countyTabs.length;
+    countyTabs[next].click(); countyTabs[next].focus();
+  }));
 
   // Start from the address: ?j=fort-lauderdale&p=single&t=palm
   const q = new URLSearchParams(location.search);
